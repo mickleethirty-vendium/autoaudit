@@ -1,3 +1,5 @@
+import { exceptionReason, LookupReason } from "@/lib/lookupDiagnostics";
+import { lookupFailure } from "@/lib/operationalTelemetry";
 import { normaliseRegistration as cleanRegistration, isLikelyUkRegistration } from "@/lib/vehicleCheck";
 import { NextResponse } from "next/server";
 
@@ -56,6 +58,12 @@ function normalizeBodyType(value: unknown): string | null {
 }
 
 export async function POST(req: Request) {
+  const started = Date.now();
+  let awaitingTransport = false;
+  const reject = (error: string, status: number, code: LookupReason) => {
+    lookupFailure(code, status, Date.now() - started);
+    return NextResponse.json({ error, code }, { status });
+  };
   try {
     const body = await req.json().catch(() => null);
 
@@ -65,10 +73,7 @@ export async function POST(req: Request) {
       const vehicle = body?.vehicle;
 
       if (!vehicle?.make || !vehicle?.model || !vehicle?.year) {
-        return NextResponse.json(
-          { error: "Missing vehicle details" },
-          { status: 400 }
-        );
+        return reject("Missing vehicle details", 400, "invalid_input");
       }
 
       return NextResponse.json({
@@ -90,29 +95,21 @@ export async function POST(req: Request) {
     const registrationRaw = body?.registration;
 
     if (!registrationRaw) {
-      return NextResponse.json(
-        { error: "Missing registration" },
-        { status: 400 }
-      );
+      return reject("Missing registration", 400, "invalid_input");
     }
 
     const cleanReg = cleanRegistration(String(registrationRaw));
 
     if (!isLikelyUkRegistration(cleanReg)) {
-      return NextResponse.json(
-        { error: "Please enter a valid registration" },
-        { status: 400 }
-      );
+      return reject("Please enter a valid registration", 400, "invalid_input");
     }
 
     const apiKey = process.env.DVLA_API_KEY;
     if (!apiKey) {
-      return NextResponse.json(
-        { error: "DVLA lookup is not configured" },
-        { status: 500 }
-      );
+      return reject("DVLA lookup is not configured", 500, "upstream_unavailable");
     }
 
+    awaitingTransport = true;
     const response = await fetch(
       "https://driver-vehicle-licensing.api.gov.uk/vehicle-enquiry/v1/vehicles",
       {
@@ -127,6 +124,7 @@ export async function POST(req: Request) {
       }
     );
 
+    awaitingTransport = false;
     let data: any = null;
     try {
       data = await response.json();
@@ -136,30 +134,18 @@ export async function POST(req: Request) {
 
     if (!response.ok) {
       if (response.status === 404) {
-        return NextResponse.json(
-          { error: "Vehicle not found for that registration" },
-          { status: 404 }
-        );
+        return reject("Vehicle not found for that registration", 404, "not_found");
       }
 
       if (response.status === 400) {
-        return NextResponse.json(
-          { error: data?.message || "DVLA could not match that registration" },
-          { status: 400 }
-        );
+        return reject("DVLA could not match that registration", 400, "upstream_rejected");
       }
 
       if (response.status === 401 || response.status === 403) {
-        return NextResponse.json(
-          { error: "DVLA lookup is currently unavailable" },
-          { status: 502 }
-        );
+        return reject("DVLA lookup is currently unavailable", 502, "upstream_rejected");
       }
 
-      return NextResponse.json(
-        { error: data?.message || "DVLA lookup failed" },
-        { status: 502 }
-      );
+      return reject("DVLA lookup failed", 502, response.status >= 500 || response.status === 429 ? "upstream_unavailable" : "upstream_rejected");
     }
 
     const fallbackMake = normalizeOptionalString(body?.make);
@@ -188,9 +174,6 @@ export async function POST(req: Request) {
       taxStatus: normalizeOptionalString(data?.taxStatus),
     });
   } catch (err: any) {
-    return NextResponse.json(
-      { error: err?.message ?? "Server error" },
-      { status: 500 }
-    );
+    return reject("Something went wrong while looking up that registration. Please try again.", 500, exceptionReason(err, awaitingTransport));
   }
 }

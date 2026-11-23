@@ -308,3 +308,17 @@ test('tracking parameters do not enter advisory canonical metadata', async () =>
     params: {advisory: 'undertray-loose'}, searchParams: {utm_source: 'test', gclid: 'test'}});
   assert.equal(metadata.alternates.canonical, 'https://autoaudit.uk/mot-advisories/undertray-loose');
 });
+
+test('favicon uses valid multi-size ICO frames at the existing metadata URL',()=>{
+ const icon=fs.readFileSync(path.join(root,'public/favicon.ico'));
+ assert.equal(icon.readUInt16LE(0),0);assert.equal(icon.readUInt16LE(2),1);assert.equal(icon.readUInt16LE(4),3);
+ for(let i=0;i<3;i++){
+  const entry=6+i*16,size=[16,32,48][i];
+  assert.equal(icon[entry],size);assert.equal(icon[entry+1],size);
+  const length=icon.readUInt32LE(entry+8),offset=icon.readUInt32LE(entry+12);
+  assert.ok(offset+length<=icon.length);
+  assert.equal(icon.subarray(offset,offset+8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(icon.readUInt32BE(offset+16),size);assert.equal(icon.readUInt32BE(offset+20),size);
+ }
+ assert.match(fs.readFileSync(path.join(root,'app/layout.tsx'),'utf8'),/icon: ["']\/favicon\.ico["']/);
+});

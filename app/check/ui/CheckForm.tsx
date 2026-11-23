@@ -1,5 +1,7 @@
 "use client";
 
+import { durationBand, exceptionReason, responseReason, statusClass, LookupReason } from "@/lib/lookupDiagnostics";
+
 import ViewEvent from "@/components/conversion/ViewEvent";
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -302,7 +304,10 @@ export default function CheckForm() {
 
       trackEvent("lookup_failed", {
         page: "check",
-        reason: "empty_registration",
+        reason: "invalid_input",
+        layer: "browser",
+        http_status_class: "none",
+        duration_band: "under_1s",
       });
 
       return;
@@ -323,6 +328,9 @@ export default function CheckForm() {
     setVehicle(null);
     setSelectedModel("");
 
+    const lookupStarted = Date.now();
+    let failureReason: LookupReason | null = null;
+    let responseStatus: number | undefined;
     try {
       const { response, data } = await lookupTask.run("/api/lookup-reg", {
         method: "POST",
@@ -335,7 +343,9 @@ export default function CheckForm() {
       });
 
 
+      responseStatus = response.status;
       if (!response.ok) {
+        failureReason = responseReason(response.status, data?.code);
         throw new Error(
           data?.error ||
             "We couldn’t find vehicle details for that registration.",
@@ -381,7 +391,10 @@ export default function CheckForm() {
 
       trackEvent("lookup_failed", {
         page: "check",
-        reason: "lookup_error",
+        reason: failureReason ?? exceptionReason(err, responseStatus === undefined),
+        layer: "browser",
+        http_status_class: statusClass(responseStatus),
+        duration_band: durationBand(Date.now() - lookupStarted),
       });
     } finally {
       if (!lookupTask.pending) setLookupLoading(false);

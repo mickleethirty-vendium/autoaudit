@@ -1,3 +1,4 @@
+import { snapshotCreationCounter } from "@/lib/operationalTelemetry";
 import { NextResponse } from "next/server";
 import { generateReport } from "@/lib/engine";
 import { supabaseAdmin } from "@/lib/supabase";
@@ -448,6 +449,7 @@ async function findReusableReport(params: {
 }
 
 export async function POST(req: Request) {
+  const recordCreation = snapshotCreationCounter();
   try {
     const body = await req.json();
 
@@ -618,6 +620,7 @@ export async function POST(req: Request) {
       );
     }
 
+    recordCreation(!!registration);
     return NextResponse.json({
       report_id: data.id,
       reused_existing_report: !!reusable,
