@@ -3,7 +3,7 @@ type RiskLevel = "low" | "medium" | "high";
 function normaliseRiskLevel(value?: string | null): RiskLevel {
   const v = String(value ?? "").toLowerCase();
   if (v === "high") return "high";
-  if (v === "medium") return "medium";
+  if (v === "medium" || v === "moderate") return "medium";
   return "low";
 }
 
