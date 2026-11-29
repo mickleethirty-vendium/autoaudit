@@ -1,0 +1,127 @@
+{
+  "period": "2026-11-15 through 2026-11-21 Pacific Time",
+  "source": "2-autoaudit.uk-Performance-on-Search-2026-11-23.zip",
+  "limitation": "Latest supplied export; no authenticated Search Console API available. Separate page/query exports cannot link customers.",
+  "pages": [
+    {
+      "path": "/used-car-buying-checklist-uk",
+      "metrics": {
+        "Top pages": "https://autoaudit.uk/used-car-buying-checklist-uk",
+        "Clicks": "0",
+        "Impressions": "2205",
+        "CTR": "0%",
+        "Position": "33.74"
+      }
+    },
+    {
+      "path": "/best-small-cars-uk",
+      "metrics": {
+        "Top pages": "https://autoaudit.uk/best-small-cars-uk",
+        "Clicks": "0",
+        "Impressions": "466",
+        "CTR": "0%",
+        "Position": "33.96"
+      }
+    },
+    {
+      "path": "/best-first-car-uk",
+      "metrics": {
+        "Top pages": "https://autoaudit.uk/best-first-car-uk",
+        "Clicks": "0",
+        "Impressions": "285",
+        "CTR": "0%",
+        "Position": "38.98"
+      }
+    },
+    {
+      "path": "/cars",
+      "metrics": {
+        "Top pages": "https://autoaudit.uk/cars",
+        "Clicks": "3",
+        "Impressions": "254",
+        "CTR": "1.18%",
+        "Position": "10.84"
+      }
+    },
+    {
+      "path": "/cars/mg/hs/common-problems",
+      "metrics": {
+        "Top pages": "https://autoaudit.uk/cars/mg/hs/common-problems",
+        "Clicks": "0",
+        "Impressions": "145",
+        "CTR": "0%",
+        "Position": "7.74"
+      }
+    },
+    {
+      "path": "/cars/lexus/lbx/common-problems",
+      "metrics": {
+        "Top pages": "https://autoaudit.uk/cars/lexus/lbx/common-problems",
+        "Clicks": "2",
+        "Impressions": "111",
+        "CTR": "1.8%",
+        "Position": "6.33"
+      }
+    },
+    {
+      "path": "/mot-advisories/gearbox-oil-leak",
+      "metrics": {
+        "Top pages": "https://autoaudit.uk/mot-advisories/gearbox-oil-leak",
+        "Clicks": "0",
+        "Impressions": "107",
+        "CTR": "0%",
+        "Position": "11.03"
+      }
+    },
+    {
+      "path": "/mot-advisories/subframe-corrosion",
+      "metrics": {
+        "Top pages": "https://autoaudit.uk/mot-advisories/subframe-corrosion",
+        "Clicks": "2",
+        "Impressions": "79",
+        "CTR": "2.53%",
+        "Position": "7.16"
+      }
+    },
+    {
+      "path": "/cars/suzuki/vitara/common-problems",
+      "metrics": {
+        "Top pages": "https://autoaudit.uk/cars/suzuki/vitara/common-problems",
+        "Clicks": "0",
+        "Impressions": "77",
+        "CTR": "0%",
+        "Position": "7.4"
+      }
+    },
+    {
+      "path": "/cars/mazda/2/common-problems",
+      "metrics": {
+        "Top pages": "https://autoaudit.uk/cars/mazda/2/common-problems",
+        "Clicks": "0",
+        "Impressions": "3",
+        "CTR": "0%",
+        "Position": "6"
+      }
+    },
+    {
+      "path": "/cars/lexus/rx/common-problems",
+      "metrics": {
+        "Top pages": "https://autoaudit.uk/cars/lexus/rx/common-problems",
+        "Clicks": "0",
+        "Impressions": "17",
+        "CTR": "0%",
+        "Position": "9.94"
+      }
+    },
+    {
+      "path": "/cheapest-cars-to-insure-uk",
+      "metrics": {
+        "Top pages": "https://autoaudit.uk/cheapest-cars-to-insure-uk",
+        "Clicks": "0",
+        "Impressions": "655",
+        "CTR": "0%",
+        "Position": "30.23"
+      }
+    }
+  ]
+}

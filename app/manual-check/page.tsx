@@ -184,6 +184,7 @@ export default function ManualCheckPage() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
+          experiment_variant: new URLSearchParams(window.location.search).get("f_experiment"),
           make: cleanedMake,
           model: cleanedModel,
           year: parsedYear,

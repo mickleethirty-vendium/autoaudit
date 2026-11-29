@@ -241,10 +241,10 @@ test('analytics reads only current bounded journey categories, ignoring old stor
   global.window={location:{pathname:'/preview/private',search:'?f_source=mot_advisory&f_position=end&f_variant=mot-advisory&registration=AB12CDE'}};
   try {
     const analytics=require('../lib/analytics.ts');
-    assert.deepEqual(analytics.readFunnel(),{funnel_source:'mot_advisory',cta_variant:'mot-advisory',cta_position:'end'});
+    assert.deepEqual(analytics.readFunnel(),{funnel_source:'mot_advisory',cta_variant:'mot-advisory',cta_position:'end',experiment_variant:'existing'});
     global.window.location.search='?f_source=buying_guide&f_position=early';
-    assert.deepEqual(analytics.readFunnel(),{funnel_source:'buying_guide',cta_position:'early'});
-    assert.deepEqual(analytics.readFunnel(new URLSearchParams()),{});
+    assert.deepEqual(analytics.readFunnel(),{funnel_source:'buying_guide',cta_position:'early',experiment_variant:'existing'});
+    assert.deepEqual(analytics.readFunnel(new URLSearchParams()),{experiment_variant:'existing'});
   } finally {global.window=previous;}
 });
 const { buildUkvdHpiSummary } = require('../lib/hpi.ts');

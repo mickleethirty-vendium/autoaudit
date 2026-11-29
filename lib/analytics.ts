@@ -1,5 +1,6 @@
 "use client";
 
+import { snapshotVariant } from "./revealExperiment";
 import { inject, track } from "@vercel/analytics";
 import { AnalyticsEvents, AnalyticsEvent, EventData, safeEventData, safeAnalyticsUrl } from "./analyticsPolicy";
 import { funnelParams, pageTypeForPath, pageTypes } from "./vehicleCheck";
@@ -58,6 +59,7 @@ export function readFunnel(input?: URLSearchParams): EventData {
     const value = params.get(key);
     if (value) data[field] = value;
   }
+  data.experiment_variant = snapshotVariant(params.get("f_experiment"));
   return data;
 }
 
@@ -66,7 +68,7 @@ export function trackEvent(event: AnalyticsEvent, data: EventData = {}) {
   try {
     initialiseAnalytics();
     const journey = readFunnel();
-    const context: EventData = {};
+    const context: EventData = { experiment_variant: journey.experiment_variant || "existing" };
     if (journey.funnel_source) context.funnel_source = journey.funnel_source;
     if (journey.cta_variant) context.entry_variant = journey.cta_variant;
     if (journey.cta_position) context.entry_position = journey.cta_position;

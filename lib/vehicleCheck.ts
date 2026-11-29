@@ -1,3 +1,4 @@
+import { snapshotVariant } from "./revealExperiment";
 // Preserve the lookup API's permissive check; DVLA resolves actual validity,
 // including older, personalised and Northern Irish registrations.
 export function normaliseRegistration(value: string) {
@@ -38,6 +39,7 @@ export function funnelParams(input: URLSearchParams) {
     const value = input.get(key);
     if (value && values.includes(value)) result.set(key, value);
   }
+  if (input.has("f_experiment")) result.set("f_experiment", snapshotVariant(input.get("f_experiment")));
   return result;
 }
 export function buildCheckUrl(registration: string, input = new URLSearchParams()) {

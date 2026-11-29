@@ -48,7 +48,7 @@ test('bounded diagnostics and one emission per confirmed creation callback',()=>
  const records=[];console.info=v=>records.push(JSON.parse(v));
  try{
   const record=telemetry.snapshotCreationCounter();record(true);record(true);
-  assert.deepEqual(records,[{event:'snapshot_created_server',layer:'server',route:'create_report',source:'registration_backed'}]);
+  assert.deepEqual(records,[{event:'snapshot_created_server',layer:'server',route:'create_report',experiment_variant:'existing',source:'registration_backed'}]);
   telemetry.snapshotCreationCounter()(false);assert.equal(records.length,2);
   assert.equal(records[1].source,'manual');
   console.info=()=>{throw Error('blocked')};assert.doesNotThrow(()=>telemetry.snapshotCreationCounter()(true));

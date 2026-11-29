@@ -1,5 +1,6 @@
 "use client";
 
+import { entryVariant } from "@/lib/revealExperiment";
 import { FormEvent, useId, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnalyticsEvents, trackEvent, landingType } from "@/lib/analytics";
@@ -31,7 +32,7 @@ export default function RegLookupCta({ title, subtitle, className = "", variant 
     "buying-guide": ["Found a car you like? Check it for FREE before you buy.", "Move from your shortlist to the history and available buyer-risk signals for the actual car."],
     diagnostic: ["Considering a car showing this symptom? Get a FREE snapshot.", "A registration check can show available MOT history and recorded advisories. It does not diagnose the cause of a current fault."],
   }[intent];
-  const data = { page_type: pageTypeForPath(pathname), cta_variant: intent, cta_position: position, ...(make ? { make } : {}), ...(model ? { model } : {}) };
+  const data = { experiment_variant: entryVariant(pathname), page_type: pageTypeForPath(pathname), cta_variant: intent, cta_position: position, ...(make ? { make } : {}), ...(model ? { model } : {}) };
   function submit(event: FormEvent) {
     event.preventDefault();
     if (busy) return;
@@ -41,6 +42,7 @@ export default function RegLookupCta({ title, subtitle, className = "", variant 
       return;
     }
     const params = new URLSearchParams(window.location.search);
+    params.set("f_experiment", entryVariant(pathname));
     params.set("f_landing", landingType(data.page_type));
     params.set("f_source", data.page_type);
     params.set("f_variant", intent);
@@ -64,6 +66,7 @@ export default function RegLookupCta({ title, subtitle, className = "", variant 
         </>
       )}
       <form action="/check" method="get" onSubmit={submit} className={compact ? "" : "mt-4"}>
+        <input type="hidden" name="f_experiment" value={data.experiment_variant} />
         <input type="hidden" name="f_landing" value={data.page_type} />
         <input type="hidden" name="f_source" value={data.page_type} />
         <input type="hidden" name="f_variant" value={intent} />

@@ -176,6 +176,7 @@ export async function GET(req: NextRequest) {
         landing_type: funnel.get("f_landing") || "unknown",
         entry_variant: funnel.get("f_variant") || "unknown",
         entry_position: funnel.get("f_position") || "unknown",
+        experiment_variant: funnel.get("f_experiment") || "existing",
         unlock_report: String(flags.unlock_report),
         unlock_hpi: String(flags.unlock_hpi),
       },

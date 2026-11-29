@@ -22,10 +22,10 @@ export const AnalyticsEvents = {
 } as const;
 export type AnalyticsEvent = typeof AnalyticsEvents[keyof typeof AnalyticsEvents];
 export type EventData = Record<string, string | number | boolean>;
-const keys = new Set(["layer", "http_status_class", "duration_band", "page_type", "landing_type", "funnel_source", "entry_variant", "entry_position", "entry_make", "entry_model", "cta_variant", "cta_position", "make", "model", "tier", "source", "location", "reason", "sample", "hpi_unlocked", "has_prefilled_reg", "has_prefilled_asking_price", "has_make", "has_model", "has_year", "has_mot_status", "has_asking_price", "has_engine_size", "transmission", "fuel"]);
+const keys = new Set(["experiment_variant", "layer", "http_status_class", "duration_band", "page_type", "landing_type", "funnel_source", "entry_variant", "entry_position", "entry_make", "entry_model", "cta_variant", "cta_position", "make", "model", "tier", "source", "location", "reason", "sample", "hpi_unlocked", "has_prefilled_reg", "has_prefilled_asking_price", "has_make", "has_model", "has_year", "has_mot_status", "has_asking_price", "has_engine_size", "transmission", "fuel"]);
 export function safeEventData(data: EventData = {}): EventData {
   if (data.page) { data = { ...data, page_type: data.page_type || data.page }; }
-  return Object.fromEntries(Object.entries(data).filter(([key, value]) => keys.has(key) &&
+  return Object.fromEntries(Object.entries(data).filter(([key, value]) => keys.has(key) && (key !== "experiment_variant" || value === "existing" || value === "reveal") &&
     (typeof value === "boolean" || typeof value === "number" && Number.isFinite(value) || typeof value === "string" && value.length <= 80 && /^[a-zA-Z0-9 _.-]+$/.test(value))));
 }
 export function safeAnalyticsUrl(raw: string) {

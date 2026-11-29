@@ -620,7 +620,7 @@ export async function POST(req: Request) {
       );
     }
 
-    recordCreation(!!registration);
+    recordCreation(!!registration, body.experiment_variant);
     return NextResponse.json({
       report_id: data.id,
       reused_existing_report: !!reusable,

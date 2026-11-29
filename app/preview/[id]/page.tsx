@@ -1,3 +1,6 @@
+import RevealSnapshot from "./RevealSnapshot";
+import { revealSummary } from "@/lib/revealSummary";
+import { snapshotVariant } from "@/lib/revealExperiment";
 import { historyEligible } from "@/lib/paymentPolicy";
 import { funnelParams } from "@/lib/vehicleCheck";
 import ViewEvent from "@/components/conversion/ViewEvent";
@@ -305,6 +308,7 @@ export default async function Page({ params, searchParams }: { params: { id: str
         transmission,
         mot_payload,
         preview_payload,
+        full_payload,
         is_paid
       `,
     )
@@ -403,6 +407,14 @@ export default async function Page({ params, searchParams }: { params: { id: str
   const motPayload: any = data.mot_payload ?? null;
   const mot = getMotSummary(motPayload);
   const tone = snapshotTone(exposureHigh);
+  if (snapshotVariant(journey.get("f_experiment")) === "reveal") {
+    const model = preview?.vehicle_identity?.model;
+    return <RevealSnapshot identity={[reg,make,typeof model === "string" ? model : null,year].filter(Boolean).join(" · ") || "Vehicle snapshot"}
+      mileage={mileage} assessment={revealSummary(preview,data.full_payload,motPayload)}
+      coreUrl={reportCheckoutUrl} bundleUrl={canCheckHistory ? reportPlusHpiCheckoutUrl : undefined}
+      cancelled={searchParams?.checkout_cancelled === "1"} />;
+  }
+
 
   return (
     <div className="mx-auto w-full max-w-6xl px-3 py-3 sm:px-4 sm:py-4 lg:px-5">

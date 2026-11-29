@@ -424,7 +424,7 @@ export default async function Page({
         paymentJustVerified = true;
         analyticsPaymentPaid = session.payment_status === "paid";
         const purchaseFunnel = funnelParams(new URLSearchParams({ f_source: session.metadata?.funnel_source || "", f_landing: session.metadata?.landing_type || "", f_variant: session.metadata?.entry_variant || "", f_position: session.metadata?.entry_position || "" }));
-        purchaseContext = { source: checkoutSource(session.metadata?.checkout_source || null) };
+        purchaseContext = { source: checkoutSource(session.metadata?.checkout_source || null), experiment_variant: session.metadata?.experiment_variant === "reveal" ? "reveal" : "existing" };
         if (purchaseFunnel.get("f_landing")) purchaseContext.landing_type = purchaseFunnel.get("f_landing")!;
         if (purchaseFunnel.get("f_source")) purchaseContext.funnel_source = purchaseFunnel.get("f_source")!;
         if (purchaseFunnel.get("f_variant")) purchaseContext.entry_variant = purchaseFunnel.get("f_variant")!;

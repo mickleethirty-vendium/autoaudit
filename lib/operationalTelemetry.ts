@@ -1,3 +1,4 @@
+import { snapshotVariant } from "./revealExperiment";
 import { durationBand, LookupReason, statusClass } from "./lookupDiagnostics";
 
 // Operational log counters, not browser visitor events. No arbitrary payloads.
@@ -10,10 +11,10 @@ export function lookupFailure(reason: LookupReason, status: number, elapsed: num
 }
 export function snapshotCreationCounter() {
   let emitted = false;
-  return (registrationBacked: boolean) => {
+  return (registrationBacked: boolean, variant?: unknown) => {
     if (emitted) return;
     emitted = true;
     emit({ event: "snapshot_created_server", layer: "server", route: "create_report",
-      source: registrationBacked ? "registration_backed" : "manual" });
+      experiment_variant: snapshotVariant(variant), source: registrationBacked ? "registration_backed" : "manual" });
   };
 }

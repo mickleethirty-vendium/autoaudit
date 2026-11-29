@@ -16,7 +16,8 @@ function subscribeWidth(notify: () => void) {
 const wideSnapshot = () => window.matchMedia(wideQuery).matches;
 const serverSnapshot = () => false;
 
-export default function SnapshotPurchasePanel({ coreCheckoutUrl, bundleCheckoutUrl }: {
+export default function SnapshotPurchasePanel({ coreCheckoutUrl, bundleCheckoutUrl, reveal = false }: {
+  reveal?: boolean;
   coreCheckoutUrl: string;
   bundleCheckoutUrl?: string;
 }) {
@@ -65,6 +66,7 @@ export default function SnapshotPurchasePanel({ coreCheckoutUrl, bundleCheckoutU
             bundleCheckoutUrl={bundleCheckoutUrl}
             location={wide ? "snapshot_sidebar" : "snapshot_primary"}
             variant="light"
+            reveal={reveal}
           />
         </ViewEvent>
       </section>

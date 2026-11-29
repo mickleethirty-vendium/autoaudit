@@ -38,6 +38,7 @@ export default function CheckoutLink({ href, children, className, title, positio
   const source = checkoutSource(params.get("source"));
   const journey = readFunnel(params);
   const data = {
+    experiment_variant: journey.experiment_variant || "existing",
     page_type: source,
     source,
     tier,

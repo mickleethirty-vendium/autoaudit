@@ -16,7 +16,7 @@ export function checkoutStartedEvent(tier: CheckoutTier) {
 export function checkoutRequestUrl(href: string, context: Record<string, string | number | boolean>) {
   const url = new URL(href, "https://autoaudit.uk");
   const input = new URLSearchParams();
-  for (const [key, field] of [["f_source", "funnel_source"], ["f_landing", "landing_type"], ["f_variant", "cta_variant"], ["f_position", "cta_position"]]) {
+  for (const [key, field] of [["f_experiment", "experiment_variant"], ["f_source", "funnel_source"], ["f_landing", "landing_type"], ["f_variant", "cta_variant"], ["f_position", "cta_position"]]) {
     if (typeof context[field] === "string") input.set(key, String(context[field]));
   }
   // Explicit checkout URL context wins over any caller fallback.

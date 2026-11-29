@@ -532,6 +532,7 @@ export default function CheckForm() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
+          experiment_variant: new URLSearchParams(window.location.search).get("f_experiment"),
           registration: vehicle.registration,
           make: canonicalMake,
           model: modelForPayload,
