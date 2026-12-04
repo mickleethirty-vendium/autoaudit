@@ -50,14 +50,14 @@ export function productSchema() {
         priceCurrency: "GBP",
         price: "4.99",
         name: "Core report",
-        availability: "https://schema.org/InStock",
+        availability: "https://schema.org/OutOfStock",
       },
       {
         "@type": "Offer",
         priceCurrency: "GBP",
         price: "9.99",
         name: "Full bundle",
-        availability: "https://schema.org/InStock",
+        availability: "https://schema.org/OutOfStock",
       },
     ],
   };

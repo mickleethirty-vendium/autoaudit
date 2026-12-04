@@ -7,14 +7,14 @@ import SampleReportAnalytics from "./SampleReportAnalytics";
 export const metadata: Metadata = {
   title: { absolute: "Sample Used Car Report | AutoAudit" },
   description:
-    "View a sample AutoAudit used car report showing repair-risk signals, MOT analysis, valuation context and buyer guidance.",
+    "View a sample AutoAudit used car report showing recorded MOT information, available valuation context and general buyer guidance.",
   alternates: {
     canonical: absoluteUrl("/sample-report"),
   },
   openGraph: {
     title: "Sample Used Car Report | AutoAudit",
     description:
-      "View a sample AutoAudit used car report showing repair-risk signals, MOT analysis, valuation context and buyer guidance.",
+      "View a sample AutoAudit used car report showing recorded MOT information, available valuation context and general buyer guidance.",
     url: absoluteUrl("/sample-report"),
     type: "website",
     images: ["/og-image.png"],
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Sample Used Car Report | AutoAudit",
     description:
-      "View a sample AutoAudit used car report showing repair-risk signals, MOT analysis, valuation context and buyer guidance.",
+      "View a sample AutoAudit used car report showing recorded MOT information, available valuation context and general buyer guidance.",
     images: ["/og-image.png"],
   },
 };
@@ -82,7 +82,7 @@ const fullSummary = {
   summary_text:
     "It is not an automatic avoid, but the buyer should verify repair evidence and use unresolved items during negotiation.",
   vehicle_identity: {
-    registration: "AB12 CDE",
+    registration: "FICTIONAL SAMPLE",
     make: "Ford",
     model: "Fiesta",
     derivative: "1.0 EcoBoost Titanium",
@@ -93,7 +93,7 @@ const fullSummary = {
     mileage: 71842,
   },
   vehicle_identity_enriched: {
-    registration: "AB12 CDE",
+    registration: "FICTIONAL SAMPLE",
     make: "Ford",
     model: "Fiesta",
     derivative: "1.0 EcoBoost Titanium",
@@ -316,12 +316,12 @@ export default function SampleReportPage() {
 
       <section className="mx-auto max-w-7xl px-3 pb-5 sm:px-4">
         <h2 className="mb-3 text-xl font-bold">Which parts are included?</h2>
-        <p className="my-4 text-sm text-slate-600">The findings, MOT analysis, seller questions and negotiation guidance demonstrate Core. Vehicle history panels demonstrate the additional Full Bundle checks. All results below are illustrative, not a live vehicle check.</p>
+        <p className="my-4 text-sm text-slate-600">The MOT records, general seller questions and illustrative valuation demonstrate the currently available Core presentation. Risk scores, repair estimates and negotiation amounts are withheld. Vehicle history panels demonstrate the additional Full Bundle checks. All results below are illustrative, not a live vehicle check.</p>
         <div id="sample-check" data-sample-check className="scroll-mt-24"><RegLookupCta position="early" title="Now check the car you’re considering" /></div>
       </section>
       <ReportClient
         sample
-        reg="AB12 CDE"
+        reg="FICTIONAL SAMPLE"
         make="Ford Fiesta"
         year={2017}
         mileage={71842}

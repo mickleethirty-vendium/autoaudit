@@ -92,7 +92,7 @@ export default function HomePageClient() {
 
               <p className="mt-3 max-w-3xl text-base leading-6 text-white/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.25)] sm:text-lg">
                 Enter a UK registration to see available MOT-based warnings and estimated
-                repair-cost indicators. No payment details required.
+                recorded MOT findings. No payment details required.
               </p>
 
               <div className="mt-4 grid w-full max-w-3xl grid-cols-3 gap-2 sm:mt-5">
@@ -104,7 +104,7 @@ export default function HomePageClient() {
                 <QuickStep
                   number="2"
                   title="See snapshot"
-                  text="See initial vehicle risk signals"
+                  text="Review available recorded MOT evidence"
                 />
                 <QuickStep
                   number="3"
@@ -193,7 +193,7 @@ export default function HomePageClient() {
           <div className="grid gap-3 md:grid-cols-3">
             <FeatureCard
               title="Fast snapshot"
-              subtitle="See likely repair exposure quickly"
+              subtitle="Review available MOT history"
             />
             <FeatureCard
               title="MoT insight"
@@ -221,14 +221,14 @@ export default function HomePageClient() {
                 Buying a used car can be risky, especially when hidden faults,
                 repeat MoT advisories or poor value are easy to miss. AutoAudit
                 helps you know the risks before you buy a used car by turning a
-                registration into a fast, structured view of repair exposure,
+                registration into a fast, structured view of recorded MOT evidence,
                 available MOT warnings.
               </p>
 
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                <ChecklistItem text="Near-term repair exposure estimate" />
+                <ChecklistItem text="Dated MOT findings and limitations" />
                 <ChecklistItem text="Available MOT summary" />
-                <ChecklistItem text="Initial risk / exposure verdict" />
+                <ChecklistItem text="Recorded evidence, not a condition score" />
                 <ChecklistItem text="MoT advisory and failure patterns" />
                 <ChecklistItem text="No payment details required" />
                 <ChecklistItem text="Optional analysis after your snapshot" />
@@ -254,8 +254,8 @@ export default function HomePageClient() {
 
             <section className="rounded-[1.35rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
               <h2 className="text-xl font-bold">Start with your FREE snapshot</h2>
-              <p className="mt-3 text-sm leading-6 text-slate-700">See the initial risk verdict, estimated repair exposure and available MOT signals before deciding what to do next.</p>
-              <p className="mt-3 text-sm leading-6 text-slate-700">No card required. No obligation. Optional paid analysis is available after your snapshot.</p>
+              <p className="mt-3 text-sm leading-6 text-slate-700">See available dated MOT evidence and its limitations before deciding what to investigate next.</p>
+              <p className="mt-3 text-sm leading-6 text-slate-700">No card required. No obligation. New paid reports and history upgrades are temporarily unavailable.</p>
               <Link href="/pricing" className="mt-4 inline-block text-sm underline">View pricing and product details</Link>
             </section>
           </div>
@@ -278,11 +278,11 @@ export default function HomePageClient() {
               />
               <InfoBlock
                 title="Review the snapshot"
-                text="See early warning signs such as likely repair exposure and MoT-based concerns. This is designed to help you quickly spot cars that deserve closer inspection."
+                text="See early warning signs such as recorded MOT findings and MoT-based concerns. This is designed to help you quickly spot cars that deserve closer inspection."
               />
               <InfoBlock
-                title="Unlock the deeper report"
-                text="Go further with detailed findings, advisory patterns, seller questions and optional vehicle history checks covering finance, write-off, stolen, mileage and keeper signals."
+                title="Investigate the evidence"
+                text="Use dated MOT findings to ask the seller for repair invoices and arrange an independent inspection. Free snapshots remain available while we improve our detailed reports."
               />
             </div>
 
@@ -311,20 +311,19 @@ export default function HomePageClient() {
                 AutoAudit is built to give buyers a clearer view of what sits
                 behind a registration. Instead of relying only on photos, seller
                 wording or surface condition, you can review signals that point
-                to hidden costs, repeated issues or poor buying value.
+                to questions worth checking with the seller.
               </p>
 
               <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-700">
                 <li>
-                  Repair-cost exposure so you can understand whether a cheap car
-                  may become an expensive one.
+                  Dated MOT results and findings to help you decide what to verify.
                 </li>
                 <li>
                   MoT advisory history to help identify recurring patterns,
-                  repeated neglect and warning signs that keep returning.
+                  repeated wording, without assuming faults remain unresolved.
                 </li>
                 <li>
-                  Price-versus-market context so you can judge whether the
+                  Paid provider valuation where available so you can judge whether the
                   asking price looks fair, optimistic or too high.
                 </li>
                 <li>

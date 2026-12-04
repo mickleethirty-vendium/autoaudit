@@ -1,0 +1,2207 @@
+{
+  "synthetic": true,
+  "source": "Read-only integrity evidence pass, 4 December 2026; no live records",
+  "cases": [
+    {
+      "name": "favourable",
+      "full": {
+        "summary": {
+          "headline": "This vehicle looks less exposed, but hidden issues can still matter.",
+          "summary_text": "Estimated near-term repair exposure is around £0–£0. The profile looks lighter, but further detail may still help avoid surprises.",
+          "risk_level": "low",
+          "risk": "low",
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "observed_exposure_low": 0,
+          "observed_exposure_high": 0,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [],
+          "negotiation_suggested": 0,
+          "confidence": {
+            "score": 77,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Few detected observed items, so the estimate has less signal."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "items": [],
+        "known_model_issues": {
+          "matched_vehicle": null,
+          "count": 0,
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "items": []
+        }
+      },
+      "preview": {
+        "summary": {
+          "headline": "This vehicle looks less exposed, but hidden issues can still matter.",
+          "summary_text": "Estimated near-term repair exposure is around £0–£0. The profile looks lighter, but further detail may still help avoid surprises.",
+          "risk_level": "low",
+          "risk": "low",
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "observed_exposure_low": 0,
+          "observed_exposure_high": 0,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [],
+          "negotiation_suggested": 0,
+          "confidence": {
+            "score": 77,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Few detected observed items, so the estimate has less signal."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "buckets": []
+      }
+    },
+    {
+      "name": "moderate-maintenance",
+      "full": {
+        "summary": {
+          "headline": "There are signs worth checking before you buy.",
+          "summary_text": "Estimated near-term repair exposure is around £510–£1020. There is enough here to justify a closer look at the detailed findings.",
+          "risk_level": "medium",
+          "risk": "medium",
+          "exposure_low": 510,
+          "exposure_high": 1020,
+          "observed_exposure_low": 510,
+          "observed_exposure_high": 1020,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [
+            {
+              "label": "Timing belt / cam belt replacement",
+              "reason_short": "Timing-related maintenance may be due based on age or mileage."
+            },
+            {
+              "label": "Brake fluid change",
+              "reason_short": "Brake-related wear or MoT history may lead to near-term cost."
+            }
+          ],
+          "negotiation_suggested": 497,
+          "confidence": {
+            "score": 72,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type unknown, so major interval assumptions are broader.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "items": [
+          {
+            "label": "Timing belt / cam belt replacement",
+            "status": "likely_due_or_unverified",
+            "item_id": "timing_belt",
+            "category": "engine",
+            "base_low": 450,
+            "base_high": 900,
+            "multiplier": 1,
+            "cost_low": 450,
+            "cost_high": 900,
+            "why_flagged": "Timing type is belt/unknown and the vehicle is 5+ years old or 60k+ miles.",
+            "why_it_matters": "Many belt-driven engines require replacement on time or mileage intervals. Failure can cause major engine damage and far higher costs than preventative replacement.",
+            "questions_to_ask": [
+              "When was the belt last replaced (date and mileage)?",
+              "Do you have an invoice showing the work?",
+              "Was the water pump or tensioner kit replaced at the same time?"
+            ],
+            "red_flags": [
+              "Seller is unsure or has no documentation",
+              "Claims it was done without proof"
+            ]
+          },
+          {
+            "label": "Brake fluid change",
+            "status": "likely_overdue",
+            "item_id": "brake_fluid",
+            "category": "brakes",
+            "base_low": 60,
+            "base_high": 120,
+            "multiplier": 1,
+            "cost_low": 60,
+            "cost_high": 120,
+            "why_flagged": "Vehicle is 5+ years old and brake fluid is often neglected.",
+            "why_it_matters": "Brake fluid absorbs moisture over time, which can reduce braking performance and increase corrosion risk.",
+            "questions_to_ask": [
+              "When was brake fluid last changed?",
+              "Is there an invoice or service record entry for it?"
+            ]
+          }
+        ],
+        "known_model_issues": {
+          "matched_vehicle": null,
+          "count": 0,
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "items": []
+        }
+      },
+      "preview": {
+        "summary": {
+          "headline": "There are signs worth checking before you buy.",
+          "summary_text": "Estimated near-term repair exposure is around £510–£1020. There is enough here to justify a closer look at the detailed findings.",
+          "risk_level": "medium",
+          "risk": "medium",
+          "exposure_low": 510,
+          "exposure_high": 1020,
+          "observed_exposure_low": 510,
+          "observed_exposure_high": 1020,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [
+            {
+              "label": "Timing belt / cam belt replacement",
+              "reason_short": "Timing-related maintenance may be due based on age or mileage."
+            },
+            {
+              "label": "Brake fluid change",
+              "reason_short": "Brake-related wear or MoT history may lead to near-term cost."
+            }
+          ],
+          "negotiation_suggested": 497,
+          "confidence": {
+            "score": 72,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type unknown, so major interval assumptions are broader.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "buckets": [
+          {
+            "key": "engine_drivetrain",
+            "label": "Engine & Drivetrain",
+            "exposure_low": 450,
+            "exposure_high": 900,
+            "item_count": 1
+          },
+          {
+            "key": "brakes_safety",
+            "label": "Brakes & Safety",
+            "exposure_low": 60,
+            "exposure_high": 120,
+            "item_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "clean-high-mileage",
+      "full": {
+        "summary": {
+          "headline": "This vehicle may carry meaningful near-term repair risk.",
+          "summary_text": "Estimated near-term repair exposure is around £810–£1770. This is the kind of profile worth checking carefully before agreeing a price.",
+          "risk_level": "high",
+          "risk": "high",
+          "exposure_low": 810,
+          "exposure_high": 1770,
+          "observed_exposure_low": 810,
+          "observed_exposure_high": 1770,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [
+            {
+              "label": "Timing belt / cam belt replacement",
+              "reason_short": "Timing-related maintenance may be due based on age or mileage."
+            },
+            {
+              "label": "Suspension wear (risk)",
+              "reason_short": "Suspension or steering wear signals were identified."
+            },
+            {
+              "label": "Brake discs & pads (verification)",
+              "reason_short": "Brake-related wear or MoT history may lead to near-term cost."
+            }
+          ],
+          "negotiation_suggested": 839,
+          "confidence": {
+            "score": 74,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type unknown, so major interval assumptions are broader.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Multiple observed risk items identified."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "items": [
+          {
+            "label": "Timing belt / cam belt replacement",
+            "status": "likely_due_or_unverified",
+            "item_id": "timing_belt",
+            "category": "engine",
+            "base_low": 450,
+            "base_high": 900,
+            "multiplier": 1,
+            "cost_low": 450,
+            "cost_high": 900,
+            "why_flagged": "Timing type is belt/unknown and the vehicle is 5+ years old or 60k+ miles.",
+            "why_it_matters": "Many belt-driven engines require replacement on time or mileage intervals. Failure can cause major engine damage and far higher costs than preventative replacement.",
+            "questions_to_ask": [
+              "When was the belt last replaced (date and mileage)?",
+              "Do you have an invoice showing the work?",
+              "Was the water pump or tensioner kit replaced at the same time?"
+            ],
+            "red_flags": [
+              "Seller is unsure or has no documentation",
+              "Claims it was done without proof"
+            ]
+          },
+          {
+            "label": "Brake fluid change",
+            "status": "likely_overdue",
+            "item_id": "brake_fluid",
+            "category": "brakes",
+            "base_low": 60,
+            "base_high": 120,
+            "multiplier": 1,
+            "cost_low": 60,
+            "cost_high": 120,
+            "why_flagged": "Vehicle is 5+ years old and brake fluid is often neglected.",
+            "why_it_matters": "Brake fluid absorbs moisture over time, which can reduce braking performance and increase corrosion risk.",
+            "questions_to_ask": [
+              "When was brake fluid last changed?",
+              "Is there an invoice or service record entry for it?"
+            ]
+          },
+          {
+            "label": "Brake discs & pads (verification)",
+            "status": "due_soon_or_verify",
+            "item_id": "brakes",
+            "category": "brakes",
+            "base_low": 300,
+            "base_high": 600,
+            "multiplier": 0.5,
+            "cost_low": 150,
+            "cost_high": 300,
+            "why_flagged": "Mileage is 70k+ and brake wear items may be due soon or need verification.",
+            "why_it_matters": "Brakes are common wear items. If replacement is close, this becomes a real negotiation point.",
+            "questions_to_ask": [
+              "When were pads and discs last replaced?",
+              "Any pulsing under braking or pulling to one side?"
+            ]
+          },
+          {
+            "label": "Suspension wear (risk)",
+            "status": "risk_due_soon",
+            "item_id": "suspension",
+            "category": "suspension",
+            "base_low": 300,
+            "base_high": 900,
+            "multiplier": 0.5,
+            "cost_low": 150,
+            "cost_high": 450,
+            "why_flagged": "Mileage is 80k+ and suspension wear risk increases at this level.",
+            "why_it_matters": "Suspension wear becomes more common at higher mileage and can lead to advisory or failure costs.",
+            "questions_to_ask": [
+              "Any MoT advisories for suspension or steering components?"
+            ]
+          }
+        ],
+        "known_model_issues": {
+          "matched_vehicle": null,
+          "count": 0,
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "items": []
+        }
+      },
+      "preview": {
+        "summary": {
+          "headline": "This vehicle may carry meaningful near-term repair risk.",
+          "summary_text": "Estimated near-term repair exposure is around £810–£1770. This is the kind of profile worth checking carefully before agreeing a price.",
+          "risk_level": "high",
+          "risk": "high",
+          "exposure_low": 810,
+          "exposure_high": 1770,
+          "observed_exposure_low": 810,
+          "observed_exposure_high": 1770,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [
+            {
+              "label": "Timing belt / cam belt replacement",
+              "reason_short": "Timing-related maintenance may be due based on age or mileage."
+            },
+            {
+              "label": "Suspension wear (risk)",
+              "reason_short": "Suspension or steering wear signals were identified."
+            },
+            {
+              "label": "Brake discs & pads (verification)",
+              "reason_short": "Brake-related wear or MoT history may lead to near-term cost."
+            }
+          ],
+          "negotiation_suggested": 839,
+          "confidence": {
+            "score": 74,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type unknown, so major interval assumptions are broader.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Multiple observed risk items identified."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "buckets": [
+          {
+            "key": "engine_drivetrain",
+            "label": "Engine & Drivetrain",
+            "exposure_low": 450,
+            "exposure_high": 900,
+            "item_count": 1
+          },
+          {
+            "key": "suspension_steering",
+            "label": "Suspension & Steering",
+            "exposure_low": 150,
+            "exposure_high": 450,
+            "item_count": 1
+          },
+          {
+            "key": "brakes_safety",
+            "label": "Brakes & Safety",
+            "exposure_low": 210,
+            "exposure_high": 420,
+            "item_count": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "premium-maintenance",
+      "full": {
+        "summary": {
+          "headline": "This vehicle may carry meaningful near-term repair risk.",
+          "summary_text": "Estimated near-term repair exposure is around £1296–£2832. This is the kind of profile worth checking carefully before agreeing a price.",
+          "risk_level": "high",
+          "risk": "high",
+          "exposure_low": 1296,
+          "exposure_high": 2832,
+          "observed_exposure_low": 1296,
+          "observed_exposure_high": 2832,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [
+            {
+              "label": "Timing belt / cam belt replacement",
+              "reason_short": "Timing-related maintenance may be due based on age or mileage."
+            },
+            {
+              "label": "Suspension wear (risk)",
+              "reason_short": "Suspension or steering wear signals were identified."
+            },
+            {
+              "label": "Brake discs & pads (verification)",
+              "reason_short": "Brake-related wear or MoT history may lead to near-term cost."
+            }
+          ],
+          "negotiation_suggested": 1342,
+          "confidence": {
+            "score": 74,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type unknown, so major interval assumptions are broader.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Multiple observed risk items identified."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "items": [
+          {
+            "label": "Timing belt / cam belt replacement",
+            "status": "likely_due_or_unverified",
+            "item_id": "timing_belt",
+            "category": "engine",
+            "base_low": 450,
+            "base_high": 900,
+            "multiplier": 1,
+            "cost_low": 720,
+            "cost_high": 1440,
+            "why_flagged": "Timing type is belt/unknown and the vehicle is 5+ years old or 60k+ miles.",
+            "why_it_matters": "Many belt-driven engines require replacement on time or mileage intervals. Failure can cause major engine damage and far higher costs than preventative replacement.",
+            "questions_to_ask": [
+              "When was the belt last replaced (date and mileage)?",
+              "Do you have an invoice showing the work?",
+              "Was the water pump or tensioner kit replaced at the same time?"
+            ],
+            "red_flags": [
+              "Seller is unsure or has no documentation",
+              "Claims it was done without proof"
+            ]
+          },
+          {
+            "label": "Brake fluid change",
+            "status": "likely_overdue",
+            "item_id": "brake_fluid",
+            "category": "brakes",
+            "base_low": 60,
+            "base_high": 120,
+            "multiplier": 1,
+            "cost_low": 96,
+            "cost_high": 192,
+            "why_flagged": "Vehicle is 5+ years old and brake fluid is often neglected.",
+            "why_it_matters": "Brake fluid absorbs moisture over time, which can reduce braking performance and increase corrosion risk.",
+            "questions_to_ask": [
+              "When was brake fluid last changed?",
+              "Is there an invoice or service record entry for it?"
+            ]
+          },
+          {
+            "label": "Brake discs & pads (verification)",
+            "status": "due_soon_or_verify",
+            "item_id": "brakes",
+            "category": "brakes",
+            "base_low": 300,
+            "base_high": 600,
+            "multiplier": 0.5,
+            "cost_low": 240,
+            "cost_high": 480,
+            "why_flagged": "Mileage is 70k+ and brake wear items may be due soon or need verification.",
+            "why_it_matters": "Brakes are common wear items. If replacement is close, this becomes a real negotiation point.",
+            "questions_to_ask": [
+              "When were pads and discs last replaced?",
+              "Any pulsing under braking or pulling to one side?"
+            ]
+          },
+          {
+            "label": "Suspension wear (risk)",
+            "status": "risk_due_soon",
+            "item_id": "suspension",
+            "category": "suspension",
+            "base_low": 300,
+            "base_high": 900,
+            "multiplier": 0.5,
+            "cost_low": 240,
+            "cost_high": 720,
+            "why_flagged": "Mileage is 80k+ and suspension wear risk increases at this level.",
+            "why_it_matters": "Suspension wear becomes more common at higher mileage and can lead to advisory or failure costs.",
+            "questions_to_ask": [
+              "Any MoT advisories for suspension or steering components?"
+            ]
+          }
+        ],
+        "known_model_issues": {
+          "matched_vehicle": null,
+          "count": 0,
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "items": []
+        }
+      },
+      "preview": {
+        "summary": {
+          "headline": "This vehicle may carry meaningful near-term repair risk.",
+          "summary_text": "Estimated near-term repair exposure is around £1296–£2832. This is the kind of profile worth checking carefully before agreeing a price.",
+          "risk_level": "high",
+          "risk": "high",
+          "exposure_low": 1296,
+          "exposure_high": 2832,
+          "observed_exposure_low": 1296,
+          "observed_exposure_high": 2832,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [
+            {
+              "label": "Timing belt / cam belt replacement",
+              "reason_short": "Timing-related maintenance may be due based on age or mileage."
+            },
+            {
+              "label": "Suspension wear (risk)",
+              "reason_short": "Suspension or steering wear signals were identified."
+            },
+            {
+              "label": "Brake discs & pads (verification)",
+              "reason_short": "Brake-related wear or MoT history may lead to near-term cost."
+            }
+          ],
+          "negotiation_suggested": 1342,
+          "confidence": {
+            "score": 74,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type unknown, so major interval assumptions are broader.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Multiple observed risk items identified."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "buckets": [
+          {
+            "key": "engine_drivetrain",
+            "label": "Engine & Drivetrain",
+            "exposure_low": 720,
+            "exposure_high": 1440,
+            "item_count": 1
+          },
+          {
+            "key": "suspension_steering",
+            "label": "Suspension & Steering",
+            "exposure_low": 240,
+            "exposure_high": 720,
+            "item_count": 1
+          },
+          {
+            "key": "brakes_safety",
+            "label": "Brakes & Safety",
+            "exposure_low": 336,
+            "exposure_high": 672,
+            "item_count": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "historical-fail-clean-latest",
+      "full": {
+        "summary": {
+          "headline": "There are signs worth checking before you buy.",
+          "summary_text": "Estimated near-term repair exposure is around £294–£850. MoT history also adds useful warning signals. There is enough here to justify a closer look at the detailed findings.",
+          "risk_level": "medium",
+          "risk": "medium",
+          "exposure_low": 294,
+          "exposure_high": 850,
+          "observed_exposure_low": 294,
+          "observed_exposure_high": 850,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [
+            {
+              "label": "Recent MoT failure items need follow-up",
+              "reason_short": "Recent MoT failures suggest defects that need checking."
+            },
+            {
+              "label": "Brake-related MoT advisories",
+              "reason_short": "Brake-related wear or MoT history may lead to near-term cost."
+            }
+          ],
+          "negotiation_suggested": 472,
+          "confidence": {
+            "score": 86,
+            "label": "High",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Recent MoT failures strengthen the estimate."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 1,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": true,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "items": [
+          {
+            "label": "Recent MoT failure items need follow-up",
+            "status": "recent_failure_history",
+            "item_id": "mot_recent_failures",
+            "category": "mot_history",
+            "base_low": 150,
+            "base_high": 450,
+            "multiplier": 1,
+            "cost_low": 150,
+            "cost_high": 450,
+            "why_flagged": "Recent MoT history shows 1 failure.",
+            "why_it_matters": "Recent failures can indicate unresolved defects or repairs that were only just enough to get the car through a later test.",
+            "questions_to_ask": [
+              "What were the most recent MoT failure items?",
+              "Do you have invoices showing the work completed after the failure?"
+            ],
+            "red_flags": [
+              "Seller cannot explain recent failure history",
+              "No proof of remedial work"
+            ]
+          },
+          {
+            "label": "Brake-related MoT advisories",
+            "status": "mot_brake_signal",
+            "item_id": "mot_brake_signal",
+            "category": "mot_history",
+            "base_low": 180,
+            "base_high": 500,
+            "multiplier": 0.8,
+            "cost_low": 144,
+            "cost_high": 400,
+            "why_flagged": "MoT history contains brake-related advisory or failure wording.",
+            "why_it_matters": "Brake-related history can mean either imminent consumable costs or unresolved braking issues.",
+            "questions_to_ask": [
+              "What brake work has been done since the advisory or failure?",
+              "Are there invoices for pads, discs, lines or caliper work?"
+            ]
+          }
+        ],
+        "known_model_issues": {
+          "matched_vehicle": null,
+          "count": 0,
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "items": []
+        }
+      },
+      "preview": {
+        "summary": {
+          "headline": "There are signs worth checking before you buy.",
+          "summary_text": "Estimated near-term repair exposure is around £294–£850. MoT history also adds useful warning signals. There is enough here to justify a closer look at the detailed findings.",
+          "risk_level": "medium",
+          "risk": "medium",
+          "exposure_low": 294,
+          "exposure_high": 850,
+          "observed_exposure_low": 294,
+          "observed_exposure_high": 850,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [
+            {
+              "label": "Recent MoT failure items need follow-up",
+              "reason_short": "Recent MoT failures suggest defects that need checking."
+            },
+            {
+              "label": "Brake-related MoT advisories",
+              "reason_short": "Brake-related wear or MoT history may lead to near-term cost."
+            }
+          ],
+          "negotiation_suggested": 472,
+          "confidence": {
+            "score": 86,
+            "label": "High",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Recent MoT failures strengthen the estimate."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 1,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": true,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "buckets": [
+          {
+            "key": "mot_history",
+            "label": "MoT History Signals",
+            "exposure_low": 294,
+            "exposure_high": 850,
+            "item_count": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "repeated-corrosion",
+      "full": {
+        "summary": {
+          "headline": "This vehicle may carry meaningful near-term repair risk.",
+          "summary_text": "Estimated near-term repair exposure is around £330–£1420. MoT history also adds useful warning signals. This is the kind of profile worth checking carefully before agreeing a price.",
+          "risk_level": "high",
+          "risk": "high",
+          "exposure_low": 330,
+          "exposure_high": 1420,
+          "observed_exposure_low": 330,
+          "observed_exposure_high": 1420,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [
+            {
+              "label": "Corrosion / underside condition follow-up",
+              "reason_short": "MoT history contains corrosion-related wording."
+            },
+            {
+              "label": "Recurring advisory pattern detected (corrosion)",
+              "reason_short": "Repeated advisory patterns suggest issues may have persisted over time."
+            }
+          ],
+          "negotiation_suggested": 794,
+          "confidence": {
+            "score": 85,
+            "label": "High",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Repeated MoT advisory patterns strengthen the estimate."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 2,
+            "repeat_advisory_count": 1,
+            "repeat_advisory_categories": [
+              "corrosion"
+            ],
+            "corrosion_flag": true,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "items": [
+          {
+            "label": "Recurring advisory pattern detected (corrosion)",
+            "status": "repeat_advisory_pattern",
+            "item_id": "mot_repeat_advisories",
+            "category": "general_maintenance_risk",
+            "base_low": 80,
+            "base_high": 220,
+            "multiplier": 1,
+            "cost_low": 80,
+            "cost_high": 220,
+            "why_flagged": "MoT history shows 1 recurring advisory pattern. Repeat patterns appear in corrosion.",
+            "why_it_matters": "Recurring advisories can suggest the same underlying issue has persisted over multiple test cycles.",
+            "questions_to_ask": [
+              "Can you explain the repeated corrosion advisories?",
+              "Were the recurring advisory items properly repaired after previous MoTs?",
+              "Do you have invoices for work relating to those repeated advisories?"
+            ]
+          },
+          {
+            "label": "Corrosion / underside condition follow-up",
+            "status": "mot_corrosion_signal",
+            "item_id": "mot_corrosion",
+            "category": "mot_history",
+            "base_low": 250,
+            "base_high": 1200,
+            "multiplier": 1,
+            "cost_low": 250,
+            "cost_high": 1200,
+            "why_flagged": "MoT history contains corrosion-related wording.",
+            "why_it_matters": "Corrosion can range from light surface treatment to structural welding. It is one of the most important warning signals in MoT history.",
+            "questions_to_ask": [
+              "What corrosion-related MoT advisories or failures has the car had?",
+              "Has any welding or structural repair been carried out?",
+              "Can the underside be inspected before purchase?"
+            ],
+            "red_flags": [
+              "Fresh underseal with no photos or invoices",
+              "Seller dismisses corrosion history"
+            ]
+          }
+        ],
+        "known_model_issues": {
+          "matched_vehicle": null,
+          "count": 0,
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "items": []
+        }
+      },
+      "preview": {
+        "summary": {
+          "headline": "This vehicle may carry meaningful near-term repair risk.",
+          "summary_text": "Estimated near-term repair exposure is around £330–£1420. MoT history also adds useful warning signals. This is the kind of profile worth checking carefully before agreeing a price.",
+          "risk_level": "high",
+          "risk": "high",
+          "exposure_low": 330,
+          "exposure_high": 1420,
+          "observed_exposure_low": 330,
+          "observed_exposure_high": 1420,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [
+            {
+              "label": "Corrosion / underside condition follow-up",
+              "reason_short": "MoT history contains corrosion-related wording."
+            },
+            {
+              "label": "Recurring advisory pattern detected (corrosion)",
+              "reason_short": "Repeated advisory patterns suggest issues may have persisted over time."
+            }
+          ],
+          "negotiation_suggested": 794,
+          "confidence": {
+            "score": 85,
+            "label": "High",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Repeated MoT advisory patterns strengthen the estimate."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 2,
+            "repeat_advisory_count": 1,
+            "repeat_advisory_categories": [
+              "corrosion"
+            ],
+            "corrosion_flag": true,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "buckets": [
+          {
+            "key": "mot_history",
+            "label": "MoT History Signals",
+            "exposure_low": 250,
+            "exposure_high": 1200,
+            "item_count": 1
+          },
+          {
+            "key": "routine_service",
+            "label": "Routine Service",
+            "exposure_low": 80,
+            "exposure_high": 220,
+            "item_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "dangerous-nonkeyword",
+      "full": {
+        "summary": {
+          "headline": "There are signs worth checking before you buy.",
+          "summary_text": "Estimated near-term repair exposure is around £150–£450. MoT history also adds useful warning signals. There is enough here to justify a closer look at the detailed findings.",
+          "risk_level": "medium",
+          "risk": "medium",
+          "exposure_low": 150,
+          "exposure_high": 450,
+          "observed_exposure_low": 150,
+          "observed_exposure_high": 450,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [
+            {
+              "label": "Recent MoT failure items need follow-up",
+              "reason_short": "Recent MoT failures suggest defects that need checking."
+            }
+          ],
+          "negotiation_suggested": 295,
+          "confidence": {
+            "score": 81,
+            "label": "High",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Recent MoT failures strengthen the estimate.",
+              "Few detected observed items, so the estimate has less signal."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 1,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "items": [
+          {
+            "label": "Recent MoT failure items need follow-up",
+            "status": "recent_failure_history",
+            "item_id": "mot_recent_failures",
+            "category": "mot_history",
+            "base_low": 150,
+            "base_high": 450,
+            "multiplier": 1,
+            "cost_low": 150,
+            "cost_high": 450,
+            "why_flagged": "Recent MoT history shows 1 failure.",
+            "why_it_matters": "Recent failures can indicate unresolved defects or repairs that were only just enough to get the car through a later test.",
+            "questions_to_ask": [
+              "What were the most recent MoT failure items?",
+              "Do you have invoices showing the work completed after the failure?"
+            ],
+            "red_flags": [
+              "Seller cannot explain recent failure history",
+              "No proof of remedial work"
+            ]
+          }
+        ],
+        "known_model_issues": {
+          "matched_vehicle": null,
+          "count": 0,
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "items": []
+        }
+      },
+      "preview": {
+        "summary": {
+          "headline": "There are signs worth checking before you buy.",
+          "summary_text": "Estimated near-term repair exposure is around £150–£450. MoT history also adds useful warning signals. There is enough here to justify a closer look at the detailed findings.",
+          "risk_level": "medium",
+          "risk": "medium",
+          "exposure_low": 150,
+          "exposure_high": 450,
+          "observed_exposure_low": 150,
+          "observed_exposure_high": 450,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [
+            {
+              "label": "Recent MoT failure items need follow-up",
+              "reason_short": "Recent MoT failures suggest defects that need checking."
+            }
+          ],
+          "negotiation_suggested": 295,
+          "confidence": {
+            "score": 81,
+            "label": "High",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Recent MoT failures strengthen the estimate.",
+              "Few detected observed items, so the estimate has less signal."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 1,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "buckets": [
+          {
+            "key": "mot_history",
+            "label": "MoT History Signals",
+            "exposure_low": 150,
+            "exposure_high": 450,
+            "item_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-evidence",
+      "full": {
+        "summary": {
+          "headline": "This vehicle looks less exposed, but hidden issues can still matter.",
+          "summary_text": "Estimated near-term repair exposure is around £0–£0. The profile looks lighter, but further detail may still help avoid surprises.",
+          "risk_level": "low",
+          "risk": "low",
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "observed_exposure_low": 0,
+          "observed_exposure_high": 0,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [],
+          "negotiation_suggested": 0,
+          "confidence": {
+            "score": 69,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history not included, so confidence is lower.",
+              "Few detected observed items, so the estimate has less signal."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": null
+        },
+        "items": [],
+        "known_model_issues": {
+          "matched_vehicle": null,
+          "count": 0,
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "items": []
+        }
+      },
+      "preview": {
+        "summary": {
+          "headline": "This vehicle looks less exposed, but hidden issues can still matter.",
+          "summary_text": "Estimated near-term repair exposure is around £0–£0. The profile looks lighter, but further detail may still help avoid surprises.",
+          "risk_level": "low",
+          "risk": "low",
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "observed_exposure_low": 0,
+          "observed_exposure_high": 0,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [],
+          "negotiation_suggested": 0,
+          "confidence": {
+            "score": 69,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history not included, so confidence is lower.",
+              "Few detected observed items, so the estimate has less signal."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": null
+        },
+        "buckets": []
+      }
+    },
+    {
+      "name": "empty-mot",
+      "full": {
+        "summary": {
+          "headline": "This vehicle looks less exposed, but hidden issues can still matter.",
+          "summary_text": "Estimated near-term repair exposure is around £0–£0. The profile looks lighter, but further detail may still help avoid surprises.",
+          "risk_level": "low",
+          "risk": "low",
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "observed_exposure_low": 0,
+          "observed_exposure_high": 0,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [],
+          "negotiation_suggested": 0,
+          "confidence": {
+            "score": 77,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Few detected observed items, so the estimate has less signal."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "items": [],
+        "known_model_issues": {
+          "matched_vehicle": null,
+          "count": 0,
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "items": []
+        }
+      },
+      "preview": {
+        "summary": {
+          "headline": "This vehicle looks less exposed, but hidden issues can still matter.",
+          "summary_text": "Estimated near-term repair exposure is around £0–£0. The profile looks lighter, but further detail may still help avoid surprises.",
+          "risk_level": "low",
+          "risk": "low",
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "observed_exposure_low": 0,
+          "observed_exposure_high": 0,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [],
+          "negotiation_suggested": 0,
+          "confidence": {
+            "score": 77,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Few detected observed items, so the estimate has less signal."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "buckets": []
+      }
+    },
+    {
+      "name": "overlap",
+      "full": {
+        "summary": {
+          "headline": "This vehicle may carry meaningful near-term repair risk.",
+          "summary_text": "Estimated near-term repair exposure is around £1400–£2950. This is the kind of profile worth checking carefully before agreeing a price.",
+          "risk_level": "high",
+          "risk": "high",
+          "exposure_low": 1400,
+          "exposure_high": 2950,
+          "observed_exposure_low": 810,
+          "observed_exposure_high": 1770,
+          "known_issue_exposure_low": 590,
+          "known_issue_exposure_high": 1180,
+          "primary_drivers": [
+            {
+              "label": "Synthetic timing concern",
+              "reason_short": "Fictional audit fixture"
+            },
+            {
+              "label": "Timing belt / cam belt replacement",
+              "reason_short": "Timing-related maintenance may be due based on age or mileage."
+            },
+            {
+              "label": "Suspension wear (risk)",
+              "reason_short": "Suspension or steering wear signals were identified."
+            }
+          ],
+          "negotiation_suggested": 1414,
+          "confidence": {
+            "score": 78,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type unknown, so major interval assumptions are broader.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Multiple observed risk items identified.",
+              "Known model issues matched at high confidence."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "items": [
+          {
+            "label": "Timing belt / cam belt replacement",
+            "status": "likely_due_or_unverified",
+            "item_id": "timing_belt",
+            "category": "engine",
+            "base_low": 450,
+            "base_high": 900,
+            "multiplier": 1,
+            "cost_low": 450,
+            "cost_high": 900,
+            "why_flagged": "Timing type is belt/unknown and the vehicle is 5+ years old or 60k+ miles.",
+            "why_it_matters": "Many belt-driven engines require replacement on time or mileage intervals. Failure can cause major engine damage and far higher costs than preventative replacement.",
+            "questions_to_ask": [
+              "When was the belt last replaced (date and mileage)?",
+              "Do you have an invoice showing the work?",
+              "Was the water pump or tensioner kit replaced at the same time?"
+            ],
+            "red_flags": [
+              "Seller is unsure or has no documentation",
+              "Claims it was done without proof"
+            ]
+          },
+          {
+            "label": "Brake fluid change",
+            "status": "likely_overdue",
+            "item_id": "brake_fluid",
+            "category": "brakes",
+            "base_low": 60,
+            "base_high": 120,
+            "multiplier": 1,
+            "cost_low": 60,
+            "cost_high": 120,
+            "why_flagged": "Vehicle is 5+ years old and brake fluid is often neglected.",
+            "why_it_matters": "Brake fluid absorbs moisture over time, which can reduce braking performance and increase corrosion risk.",
+            "questions_to_ask": [
+              "When was brake fluid last changed?",
+              "Is there an invoice or service record entry for it?"
+            ]
+          },
+          {
+            "label": "Brake discs & pads (verification)",
+            "status": "due_soon_or_verify",
+            "item_id": "brakes",
+            "category": "brakes",
+            "base_low": 300,
+            "base_high": 600,
+            "multiplier": 0.5,
+            "cost_low": 150,
+            "cost_high": 300,
+            "why_flagged": "Mileage is 70k+ and brake wear items may be due soon or need verification.",
+            "why_it_matters": "Brakes are common wear items. If replacement is close, this becomes a real negotiation point.",
+            "questions_to_ask": [
+              "When were pads and discs last replaced?",
+              "Any pulsing under braking or pulling to one side?"
+            ]
+          },
+          {
+            "label": "Suspension wear (risk)",
+            "status": "risk_due_soon",
+            "item_id": "suspension",
+            "category": "suspension",
+            "base_low": 300,
+            "base_high": 900,
+            "multiplier": 0.5,
+            "cost_low": 150,
+            "cost_high": 450,
+            "why_flagged": "Mileage is 80k+ and suspension wear risk increases at this level.",
+            "why_it_matters": "Suspension wear becomes more common at higher mileage and can lead to advisory or failure costs.",
+            "questions_to_ask": [
+              "Any MoT advisories for suspension or steering components?"
+            ]
+          }
+        ],
+        "known_model_issues": {
+          "matched_vehicle": null,
+          "count": 1,
+          "exposure_low": 590,
+          "exposure_high": 1180,
+          "items": [
+            {
+              "issue_code": "synthetic_timing",
+              "label": "Synthetic timing concern",
+              "category": "timing",
+              "cost_low": 1000,
+              "cost_high": 2000,
+              "why_flagged": "Fictional audit fixture",
+              "match_confidence": "high",
+              "match_basis": "exact_derivative",
+              "probability_score": 0.9
+            }
+          ]
+        }
+      },
+      "preview": {
+        "summary": {
+          "headline": "This vehicle may carry meaningful near-term repair risk.",
+          "summary_text": "Estimated near-term repair exposure is around £1400–£2950. This is the kind of profile worth checking carefully before agreeing a price.",
+          "risk_level": "high",
+          "risk": "high",
+          "exposure_low": 1400,
+          "exposure_high": 2950,
+          "observed_exposure_low": 810,
+          "observed_exposure_high": 1770,
+          "known_issue_exposure_low": 590,
+          "known_issue_exposure_high": 1180,
+          "primary_drivers": [
+            {
+              "label": "Synthetic timing concern",
+              "reason_short": "Fictional audit fixture"
+            },
+            {
+              "label": "Timing belt / cam belt replacement",
+              "reason_short": "Timing-related maintenance may be due based on age or mileage."
+            },
+            {
+              "label": "Suspension wear (risk)",
+              "reason_short": "Suspension or steering wear signals were identified."
+            }
+          ],
+          "negotiation_suggested": 1414,
+          "confidence": {
+            "score": 78,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type unknown, so major interval assumptions are broader.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Multiple observed risk items identified.",
+              "Known model issues matched at high confidence."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "buckets": [
+          {
+            "key": "engine_drivetrain",
+            "label": "Engine & Drivetrain",
+            "exposure_low": 450,
+            "exposure_high": 900,
+            "item_count": 1
+          },
+          {
+            "key": "suspension_steering",
+            "label": "Suspension & Steering",
+            "exposure_low": 150,
+            "exposure_high": 450,
+            "item_count": 1
+          },
+          {
+            "key": "brakes_safety",
+            "label": "Brakes & Safety",
+            "exposure_low": 210,
+            "exposure_high": 420,
+            "item_count": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "brake-overlap",
+      "full": {
+        "summary": {
+          "headline": "This vehicle may carry meaningful near-term repair risk.",
+          "summary_text": "Estimated near-term repair exposure is around £734–£1940. MoT history also adds useful warning signals. This is the kind of profile worth checking carefully before agreeing a price.",
+          "risk_level": "high",
+          "risk": "high",
+          "exposure_low": 734,
+          "exposure_high": 1940,
+          "observed_exposure_low": 734,
+          "observed_exposure_high": 1940,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [
+            {
+              "label": "Suspension wear (risk)",
+              "reason_short": "Suspension or steering wear signals were identified."
+            },
+            {
+              "label": "Recent MoT failure items need follow-up",
+              "reason_short": "Recent MoT failures suggest defects that need checking."
+            },
+            {
+              "label": "Brake-related MoT advisories",
+              "reason_short": "Brake-related wear or MoT history may lead to near-term cost."
+            }
+          ],
+          "negotiation_suggested": 1044,
+          "confidence": {
+            "score": 91,
+            "label": "High",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Repeated MoT advisory patterns strengthen the estimate.",
+              "Recent MoT failures strengthen the estimate.",
+              "Multiple observed risk items identified."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 1,
+            "recent_advisory_count": 2,
+            "repeat_advisory_count": 1,
+            "repeat_advisory_categories": [
+              "brakes"
+            ],
+            "corrosion_flag": false,
+            "brake_flag": true,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "items": [
+          {
+            "label": "Brake fluid change",
+            "status": "likely_overdue",
+            "item_id": "brake_fluid",
+            "category": "brakes",
+            "base_low": 60,
+            "base_high": 120,
+            "multiplier": 1,
+            "cost_low": 60,
+            "cost_high": 120,
+            "why_flagged": "Vehicle is 5+ years old and brake fluid is often neglected.",
+            "why_it_matters": "Brake fluid absorbs moisture over time, which can reduce braking performance and increase corrosion risk.",
+            "questions_to_ask": [
+              "When was brake fluid last changed?",
+              "Is there an invoice or service record entry for it?"
+            ]
+          },
+          {
+            "label": "Brake discs & pads (verification)",
+            "status": "due_soon_or_verify",
+            "item_id": "brakes",
+            "category": "brakes",
+            "base_low": 300,
+            "base_high": 600,
+            "multiplier": 0.5,
+            "cost_low": 150,
+            "cost_high": 300,
+            "why_flagged": "Mileage is 70k+ and brake wear items may be due soon or need verification.",
+            "why_it_matters": "Brakes are common wear items. If replacement is close, this becomes a real negotiation point.",
+            "questions_to_ask": [
+              "When were pads and discs last replaced?",
+              "Any pulsing under braking or pulling to one side?"
+            ]
+          },
+          {
+            "label": "Suspension wear (risk)",
+            "status": "risk_due_soon",
+            "item_id": "suspension",
+            "category": "suspension",
+            "base_low": 300,
+            "base_high": 900,
+            "multiplier": 0.5,
+            "cost_low": 150,
+            "cost_high": 450,
+            "why_flagged": "Mileage is 80k+ and suspension wear risk increases at this level.",
+            "why_it_matters": "Suspension wear becomes more common at higher mileage and can lead to advisory or failure costs.",
+            "questions_to_ask": [
+              "Any MoT advisories for suspension or steering components?"
+            ]
+          },
+          {
+            "label": "Recent MoT failure items need follow-up",
+            "status": "recent_failure_history",
+            "item_id": "mot_recent_failures",
+            "category": "mot_history",
+            "base_low": 150,
+            "base_high": 450,
+            "multiplier": 1,
+            "cost_low": 150,
+            "cost_high": 450,
+            "why_flagged": "Recent MoT history shows 1 failure.",
+            "why_it_matters": "Recent failures can indicate unresolved defects or repairs that were only just enough to get the car through a later test.",
+            "questions_to_ask": [
+              "What were the most recent MoT failure items?",
+              "Do you have invoices showing the work completed after the failure?"
+            ],
+            "red_flags": [
+              "Seller cannot explain recent failure history",
+              "No proof of remedial work"
+            ]
+          },
+          {
+            "label": "Recurring advisory pattern detected (brakes)",
+            "status": "repeat_advisory_pattern",
+            "item_id": "mot_repeat_advisories",
+            "category": "general_maintenance_risk",
+            "base_low": 80,
+            "base_high": 220,
+            "multiplier": 1,
+            "cost_low": 80,
+            "cost_high": 220,
+            "why_flagged": "MoT history shows 1 recurring advisory pattern. Repeat patterns appear in brakes.",
+            "why_it_matters": "Recurring advisories can suggest the same underlying issue has persisted over multiple test cycles.",
+            "questions_to_ask": [
+              "Can you explain the repeated brakes advisories?",
+              "Were the recurring advisory items properly repaired after previous MoTs?",
+              "Do you have invoices for work relating to those repeated advisories?"
+            ]
+          },
+          {
+            "label": "Brake-related MoT advisories",
+            "status": "mot_brake_signal",
+            "item_id": "mot_brake_signal",
+            "category": "mot_history",
+            "base_low": 180,
+            "base_high": 500,
+            "multiplier": 0.8,
+            "cost_low": 144,
+            "cost_high": 400,
+            "why_flagged": "MoT history contains brake-related advisory or failure wording.",
+            "why_it_matters": "Brake-related history can mean either imminent consumable costs or unresolved braking issues.",
+            "questions_to_ask": [
+              "What brake work has been done since the advisory or failure?",
+              "Are there invoices for pads, discs, lines or caliper work?"
+            ]
+          }
+        ],
+        "known_model_issues": {
+          "matched_vehicle": null,
+          "count": 0,
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "items": []
+        }
+      },
+      "preview": {
+        "summary": {
+          "headline": "This vehicle may carry meaningful near-term repair risk.",
+          "summary_text": "Estimated near-term repair exposure is around £734–£1940. MoT history also adds useful warning signals. This is the kind of profile worth checking carefully before agreeing a price.",
+          "risk_level": "high",
+          "risk": "high",
+          "exposure_low": 734,
+          "exposure_high": 1940,
+          "observed_exposure_low": 734,
+          "observed_exposure_high": 1940,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [
+            {
+              "label": "Suspension wear (risk)",
+              "reason_short": "Suspension or steering wear signals were identified."
+            },
+            {
+              "label": "Recent MoT failure items need follow-up",
+              "reason_short": "Recent MoT failures suggest defects that need checking."
+            },
+            {
+              "label": "Brake-related MoT advisories",
+              "reason_short": "Brake-related wear or MoT history may lead to near-term cost."
+            }
+          ],
+          "negotiation_suggested": 1044,
+          "confidence": {
+            "score": 91,
+            "label": "High",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Repeated MoT advisory patterns strengthen the estimate.",
+              "Recent MoT failures strengthen the estimate.",
+              "Multiple observed risk items identified."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 1,
+            "recent_advisory_count": 2,
+            "repeat_advisory_count": 1,
+            "repeat_advisory_categories": [
+              "brakes"
+            ],
+            "corrosion_flag": false,
+            "brake_flag": true,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "buckets": [
+          {
+            "key": "mot_history",
+            "label": "MoT History Signals",
+            "exposure_low": 294,
+            "exposure_high": 850,
+            "item_count": 2
+          },
+          {
+            "key": "suspension_steering",
+            "label": "Suspension & Steering",
+            "exposure_low": 150,
+            "exposure_high": 450,
+            "item_count": 1
+          },
+          {
+            "key": "brakes_safety",
+            "label": "Brakes & Safety",
+            "exposure_low": 210,
+            "exposure_high": 420,
+            "item_count": 2
+          },
+          {
+            "key": "routine_service",
+            "label": "Routine Service",
+            "exposure_low": 80,
+            "exposure_high": 220,
+            "item_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "equal-retest-mileage",
+      "full": {
+        "summary": {
+          "headline": "This vehicle looks less exposed, but hidden issues can still matter.",
+          "summary_text": "Estimated near-term repair exposure is around £50–£150. The profile looks lighter, but further detail may still help avoid surprises.",
+          "risk_level": "low",
+          "risk": "low",
+          "exposure_low": 50,
+          "exposure_high": 150,
+          "observed_exposure_low": 50,
+          "observed_exposure_high": 150,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [
+            {
+              "label": "Mileage history consistency check",
+              "reason_short": "Mileage progression should be checked more closely."
+            }
+          ],
+          "negotiation_suggested": 65,
+          "confidence": {
+            "score": 77,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Few detected observed items, so the estimate has less signal."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": true
+          }
+        },
+        "items": [
+          {
+            "label": "Mileage history consistency check",
+            "status": "mot_mileage_signal",
+            "item_id": "mot_mileage_signal",
+            "category": "mot_history",
+            "base_low": 50,
+            "base_high": 150,
+            "multiplier": 1,
+            "cost_low": 50,
+            "cost_high": 150,
+            "why_flagged": "MoT history suggests mileage progression needs checking.",
+            "why_it_matters": "Mileage inconsistencies can materially affect valuation and confidence in the vehicle history.",
+            "questions_to_ask": [
+              "Can the seller explain the mileage history?",
+              "Do service records align with the MoT mileage progression?"
+            ],
+            "red_flags": [
+              "Mileage cannot be explained",
+              "Service records do not align with MoT history"
+            ]
+          }
+        ],
+        "known_model_issues": {
+          "matched_vehicle": null,
+          "count": 0,
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "items": []
+        }
+      },
+      "preview": {
+        "summary": {
+          "headline": "This vehicle looks less exposed, but hidden issues can still matter.",
+          "summary_text": "Estimated near-term repair exposure is around £50–£150. The profile looks lighter, but further detail may still help avoid surprises.",
+          "risk_level": "low",
+          "risk": "low",
+          "exposure_low": 50,
+          "exposure_high": 150,
+          "observed_exposure_low": 50,
+          "observed_exposure_high": 150,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [
+            {
+              "label": "Mileage history consistency check",
+              "reason_short": "Mileage progression should be checked more closely."
+            }
+          ],
+          "negotiation_suggested": 65,
+          "confidence": {
+            "score": 77,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Few detected observed items, so the estimate has less signal."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": true
+          }
+        },
+        "buckets": [
+          {
+            "key": "mot_history",
+            "label": "MoT History Signals",
+            "exposure_low": 50,
+            "exposure_high": 150,
+            "item_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-valuation",
+      "full": {
+        "summary": {
+          "headline": "This vehicle looks less exposed, but hidden issues can still matter.",
+          "summary_text": "Estimated near-term repair exposure is around £0–£0. The profile looks lighter, but further detail may still help avoid surprises.",
+          "risk_level": "low",
+          "risk": "low",
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "observed_exposure_low": 0,
+          "observed_exposure_high": 0,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [],
+          "negotiation_suggested": 0,
+          "confidence": {
+            "score": 77,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Few detected observed items, so the estimate has less signal."
+            ]
+          },
+          "asking_price": 7000,
+          "market_value": {
+            "source": null,
+            "asking_price": 7000,
+            "benchmark_label": null,
+            "benchmark_value": null,
+            "low": null,
+            "high": null,
+            "delta": null,
+            "delta_percent": null,
+            "position": "unknown",
+            "summary": null,
+            "valuation_date": null,
+            "valuation_mileage": null
+          },
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "items": [],
+        "known_model_issues": {
+          "matched_vehicle": null,
+          "count": 0,
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "items": []
+        }
+      },
+      "preview": {
+        "summary": {
+          "headline": "This vehicle looks less exposed, but hidden issues can still matter.",
+          "summary_text": "Estimated near-term repair exposure is around £0–£0. The profile looks lighter, but further detail may still help avoid surprises.",
+          "risk_level": "low",
+          "risk": "low",
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "observed_exposure_low": 0,
+          "observed_exposure_high": 0,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [],
+          "negotiation_suggested": 0,
+          "confidence": {
+            "score": 77,
+            "label": "Medium",
+            "reasons": [
+              "Vehicle year provided.",
+              "Mileage provided.",
+              "Timing type provided.",
+              "Make provided, improving cost calibration.",
+              "Transmission confirmed.",
+              "Fuel type confirmed.",
+              "MoT history present, improving confidence.",
+              "Few detected observed items, so the estimate has less signal."
+            ]
+          },
+          "asking_price": 7000,
+          "market_value": {
+            "source": null,
+            "asking_price": 7000,
+            "benchmark_label": null,
+            "benchmark_value": null,
+            "low": null,
+            "high": null,
+            "delta": null,
+            "delta_percent": null,
+            "position": "unknown",
+            "summary": null,
+            "valuation_date": null,
+            "valuation_mileage": null
+          },
+          "mot_summary": {
+            "recent_failure_count": 0,
+            "recent_advisory_count": 0,
+            "repeat_advisory_count": 0,
+            "repeat_advisory_categories": [],
+            "corrosion_flag": false,
+            "brake_flag": false,
+            "tyre_flag": false,
+            "suspension_flag": false,
+            "mileage_concern": false
+          }
+        },
+        "buckets": []
+      }
+    },
+    {
+      "name": "invalid-inputs",
+      "full": {
+        "summary": {
+          "headline": "This vehicle looks less exposed, but hidden issues can still matter.",
+          "summary_text": "Estimated near-term repair exposure is around £0–£0. The profile looks lighter, but further detail may still help avoid surprises.",
+          "risk_level": "low",
+          "risk": "low",
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "observed_exposure_low": 0,
+          "observed_exposure_high": 0,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [],
+          "negotiation_suggested": 0,
+          "confidence": {
+            "score": 30,
+            "label": "Low",
+            "reasons": [
+              "Missing or invalid year reduces confidence.",
+              "Missing or invalid mileage reduces confidence.",
+              "Timing type provided.",
+              "Make not provided, so cost calibration is less precise.",
+              "Transmission not confirmed.",
+              "Fuel type missing.",
+              "MoT history not included, so confidence is lower.",
+              "Few detected observed items, so the estimate has less signal."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": null
+        },
+        "items": [],
+        "known_model_issues": {
+          "matched_vehicle": null,
+          "count": 0,
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "items": []
+        }
+      },
+      "preview": {
+        "summary": {
+          "headline": "This vehicle looks less exposed, but hidden issues can still matter.",
+          "summary_text": "Estimated near-term repair exposure is around £0–£0. The profile looks lighter, but further detail may still help avoid surprises.",
+          "risk_level": "low",
+          "risk": "low",
+          "exposure_low": 0,
+          "exposure_high": 0,
+          "observed_exposure_low": 0,
+          "observed_exposure_high": 0,
+          "known_issue_exposure_low": 0,
+          "known_issue_exposure_high": 0,
+          "primary_drivers": [],
+          "negotiation_suggested": 0,
+          "confidence": {
+            "score": 30,
+            "label": "Low",
+            "reasons": [
+              "Missing or invalid year reduces confidence.",
+              "Missing or invalid mileage reduces confidence.",
+              "Timing type provided.",
+              "Make not provided, so cost calibration is less precise.",
+              "Transmission not confirmed.",
+              "Fuel type missing.",
+              "MoT history not included, so confidence is lower.",
+              "Few detected observed items, so the estimate has less signal."
+            ]
+          },
+          "asking_price": null,
+          "market_value": null,
+          "mot_summary": null
+        },
+        "buckets": []
+      }
+    }
+  ]
+}

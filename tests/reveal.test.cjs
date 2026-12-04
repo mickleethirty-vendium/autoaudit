@@ -40,14 +40,14 @@ test('assignment survives registration, recovery and checkout context without ar
 });
 test('low risk never substitutes for missing MOT evidence',()=>{
  for(const missing of [null,{}, {motTests:[]},{_error:true,motTests:mot.motTests}])assert.equal(revealSummary({summary:{risk_level:'low'}},{},missing).risk,'limited');
- assert.equal(revealSummary({summary:{risk_level:'low'}},{},mot).risk,'low');
- for(const risk of ['medium','moderate'])assert.equal(revealSummary({summary:{risk_level:risk}},{},mot).risk,'moderate');
- assert.equal(revealSummary({summary:{risk_level:'high'}},{},mot).risk,'high');
+ assert.equal(revealSummary({summary:{risk_level:'low'}},{},mot).risk,'recorded');
+ for(const risk of ['medium','moderate'])assert.equal(revealSummary({summary:{risk_level:risk}},{},mot).risk,'recorded');
+ assert.equal(revealSummary({summary:{risk_level:'high'}},{},mot).risk,'recorded');
 });
-test('paid projection returns genuine counts without amounts, descriptions or recommendations',()=>{
+test('containment does not promote unverified paid findings or counts',()=>{
  const full={items:[{category:'mot_history',cost_low:12345,cost_high:67890,label:'PRIVATE_FAULT'},{category:'engine',cost_low:99,cost_high:199}],negotiation:{script:'PRIVATE_RECOMMENDATION'},known_model_issues:{items:[{label:'PRIVATE_MODEL'}]}};
  const result=revealSummary({summary:{risk_level:'high'}},full,mot);
- assert.equal(result.sections[0].count,1);assert.equal(result.sections[1].count,1);assert.equal(result.sections[2].count,1);
+ assert.deepEqual(result.sections,[]);
  assert.doesNotMatch(JSON.stringify(result),/12345|67890|PRIVATE_|cost_low|exposure_low/);
  assert.equal(revealSummary({},null,mot).sections.length,0);
 });

@@ -2,6 +2,7 @@ import { checkoutReturnPath, checkoutSource } from "@/lib/checkout";
 import { funnelParams } from "@/lib/vehicleCheck";
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
+import { newPurchasesAvailable, purchasePauseMessage, purchasePauseCode } from "@/lib/commercialAvailability";
 import { supabaseAdmin } from "@/lib/supabase";
 import { checkoutEligibility } from "@/lib/paymentPolicy";
 
@@ -32,11 +33,11 @@ function appUrl() {
   return "http://localhost:3000";
 }
 
-const stripe = new Stripe(mustGetEnv("STRIPE_SECRET_KEY"), {
+function getStripe() { return new Stripe(mustGetEnv("STRIPE_SECRET_KEY"), {
   apiVersion: "2024-06-20",
   timeout: 20000,
   maxNetworkRetries: 0,
-});
+}); }
 
 type CheckoutTier = "report" | "hpi_upgrade" | "report_plus_hpi";
 
@@ -122,8 +123,17 @@ function getUnlockFlags(tier: CheckoutTier) {
   };
 }
 
+function pausedResponse() {
+  return NextResponse.json({ error: purchasePauseMessage, code: purchasePauseCode }, { status: 503, headers: { "Cache-Control": "no-store" } });
+}
+
+// Legacy callers cannot bypass the restriction using POST.
+export async function POST() { return pausedResponse(); }
+
 export async function GET(req: NextRequest) {
+  if (!newPurchasesAvailable()) return pausedResponse();
   try {
+    const stripe = getStripe();
     const { searchParams } = new URL(req.url);
     const reportId = searchParams.get("report_id")?.trim() ?? null;
     const tier = parseTier(searchParams.get("tier"));

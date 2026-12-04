@@ -4,14 +4,14 @@ import HomePageClient from "@/app/components/HomePageClient";
 export const metadata: Metadata = {
   title: "Used Car Check UK | Avoid Hidden Costs",
   description:
-    "Check a used car by registration. Get instant repair-cost signals, MoT-based warnings and optional vehicle history checks before you buy.",
+    "Check a used car by registration. Get available recorded MOT findings and optional vehicle history checks before you buy.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Used Car Check UK | Avoid Hidden Costs | AutoAudit",
     description:
-      "Check a used car by registration. Get instant repair-cost signals, MoT-based warnings and optional vehicle history checks before you buy.",
+      "Check a used car by registration. Get available recorded MOT findings and optional vehicle history checks before you buy.",
     url: "https://autoaudit.uk",
     images: [
       {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Used Car Check UK | Avoid Hidden Costs | AutoAudit",
     description:
-      "Check a used car by registration. Get instant repair-cost signals, MoT-based warnings and optional vehicle history checks before you buy.",
+      "Check a used car by registration. Get available recorded MOT findings and optional vehicle history checks before you buy.",
     images: ["/og-image.png"],
   },
 };

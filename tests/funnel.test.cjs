@@ -67,6 +67,8 @@ let createCalls = [];
 let createResult = { url: 'https://checkout.stripe.com/c/pay/fixture' };
 const load = Module._load;
 Module._load = function (request, ...args) {
+  if (request === "@/lib/commercialAvailability") return { newPurchasesAvailable: () => true }; // Underlying checkout contract only; real closed policy tested separately.
+
   if (request === '@/lib/supabase') return { supabaseAdmin: { from: () => ({ select() { return this; }, eq() { return this; }, abortSignal() { return this; }, maybeSingle: async () => ({ data: eligibleReport, error: null }) }) } };
   if (request === 'stripe') return class { checkout = { sessions: { create: async (args) => { createCalls.push(args); return createResult; } } }; };
   if (request === 'next/navigation') return { usePathname: () => '/cars/bmw/x5/common-problems', useSearchParams: () => new URLSearchParams(), useRouter: () => ({ push() {} }) };

@@ -1,3 +1,4 @@
+import { purchaseLimitations } from "@/lib/assessmentPresentation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import RegLookupCta from "@/components/seo/RegLookupCta";
@@ -66,9 +67,9 @@ export default function HowItWorks() {
           </h1>
 
           <p className="mt-4 max-w-3xl text-base leading-7 text-white/85 sm:text-lg">
-            AutoAudit helps you spot likely repair exposure, warning signs in
+            AutoAudit helps you spot recorded MOT findings, warning signs in
             the MOT history and hidden ownership risks before you buy. Start
-            with a free snapshot, then unlock more detail only if you need it.
+            with a free snapshot. New paid reports and history upgrades are temporarily unavailable.
           </p>
 
           <div className="mt-7 max-w-2xl">
@@ -92,8 +93,8 @@ export default function HowItWorks() {
                 text: "See initial MOT-backed warning signs, risk indicators and buyer confidence signals.",
               },
               {
-                title: "3. Unlock more detail if needed",
-                text: "Use the full report to understand advisory patterns, likely repair exposure and questions to ask the seller.",
+                title: "3. Investigate the recorded evidence",
+                text: "Review dated MOT findings and ask the seller for supporting invoices. New paid reports are temporarily unavailable.",
               },
             ].map((item) => (
               <div
@@ -114,7 +115,7 @@ export default function HowItWorks() {
             {[
               {
                 title: "Free Snapshot",
-                text: "Initial buyer-risk indicators before paying.",
+                text: "Available recorded MOT evidence without payment.",
               },
               {
                 title: "MOT Insights",
@@ -155,8 +156,8 @@ export default function HowItWorks() {
 
               <ul className="mt-5 space-y-2 text-sm text-slate-700">
                 <li>✔ Detailed findings and likely cost drivers</li>
-                <li>✔ Itemised repair exposure guidance</li>
-                <li>✔ Seller questions and negotiation guidance</li>
+                <li>✔ Recorded MOT history</li>
+                <li>✔ General seller questions and inspection guidance</li>
                 <li>✔ MOT failures and advisory analysis</li>
               </ul>
             </div>

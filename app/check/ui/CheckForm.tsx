@@ -788,7 +788,7 @@ export default function CheckForm() {
                 </p>
               ) : null}
               <FieldHint>
-                This helps us match model-specific common failures more accurately.
+                This confirms the vehicle identity for the report.
               </FieldHint>
             </div>
           ) : null}
@@ -837,7 +837,7 @@ export default function CheckForm() {
                     </p>
                   ) : null}
                   <FieldHint tone="required">
-                    Required — used in risk and valuation estimates.
+                    Required — recorded with the vehicle details.
                   </FieldHint>
                 </div>
 
@@ -875,7 +875,7 @@ export default function CheckForm() {
                     </p>
                   ) : null}
                   <FieldHint tone="required">
-                    Required — helps match likely component risks.
+                    Required — confirms the vehicle details.
                   </FieldHint>
                 </div>
               </div>
@@ -917,10 +917,10 @@ export default function CheckForm() {
                 What you’ll get next
               </div>
               <div className="mt-1 grid gap-1 text-sm leading-5 text-slate-700">
-                <div>• Free risk snapshot</div>
-                <div>• Repair exposure estimate</div>
+                <div>• Free evidence snapshot</div>
+                <div>• Recorded MOT evidence where available</div>
                 <div>• Optional asking price saved for paid market comparison</div>
-                <div>• Option to unlock the full report afterwards</div>
+                <div>• Free snapshots remain available; new paid purchases are temporarily unavailable</div>
               </div>
             </div>
 

@@ -1,3 +1,4 @@
+import { purchaseLimitations } from "@/lib/assessmentPresentation";
 import ViewEvent from "@/components/conversion/ViewEvent";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -34,12 +35,12 @@ export default function PricingPage() {
     {
       question: "Can I check a car for free?",
       answer:
-        "Yes. AutoAudit gives you a free initial snapshot before you decide whether to unlock the full buyer-risk report.",
+        "Yes. AutoAudit gives you a free initial snapshot with no payment details required. New paid purchases are temporarily unavailable.",
     },
     {
       question: "What does the paid report include?",
       answer:
-        "The paid report focuses on MOT history, advisory patterns, mileage signals, likely repair-risk areas and practical buyer guidance for the specific vehicle.",
+        "New paid purchases are temporarily unavailable. Existing paid reports focus on MOT history, advisory patterns, mileage signals, recorded findings and practical buyer guidance for the specific vehicle.",
     },
     {
       question: "Is AutoAudit a replacement for a physical inspection?",
@@ -56,6 +57,7 @@ export default function PricingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }}
       />
 
+      <aside className="my-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6">{purchaseLimitations}</aside>
       <section className="rounded-3xl bg-slate-950 p-6 text-white md:p-10">
         <p className="text-sm font-semibold uppercase tracking-wide text-red-300">
           Pricing
@@ -64,9 +66,7 @@ export default function PricingPage() {
           Check a used car before you buy it
         </h1>
         <p className="mt-4 max-w-3xl text-lg text-slate-200">
-          Start with a free snapshot, then unlock a fuller buyer-risk report
-          when you want deeper insight into MOT history, advisories and likely
-          repair-cost signals.
+          Start with free recorded MOT evidence. New paid purchases are temporarily unavailable.
         </p>
       </section>
 
@@ -84,9 +84,9 @@ export default function PricingPage() {
 
           <ul className="mt-5 space-y-2 text-slate-700">
             <li>Basic vehicle lookup</li>
-            <li>Initial buyer-risk signals</li>
+            <li>Available recorded MOT evidence</li>
             <li>Useful before shortlisting cars</li>
-            <li>Upgrade only if you want the deeper report</li>
+            <li>No payment details required</li>
           </ul>
 
           <div className="mt-6">
@@ -96,7 +96,7 @@ export default function PricingPage() {
 
         <div className="rounded-2xl border-2 border-slate-950 p-6 shadow-sm">
           <p className="text-sm font-semibold uppercase tracking-wide text-red-600">
-            Most useful before buying
+            New purchases temporarily unavailable
           </p>
           <h2 className="mt-2 text-2xl font-bold">Core Report</h2>
           <p className="mt-2 text-slate-700">
@@ -106,11 +106,11 @@ export default function PricingPage() {
           <p className="mt-5 text-4xl font-bold">£4.99</p>
 
           <ul className="mt-5 space-y-2 text-slate-700">
-            <li>MOT history interpretation</li>
-            <li>Recurring advisory pattern checks</li>
-            <li>Repair-risk warning areas</li>
-            <li>Mileage and usage context</li>
-            <li>Buyer checklist and negotiation prompts</li>
+            <li>Recorded MOT history</li>
+            <li>Dated advisory wording</li>
+            <li>Recorded MOT findings</li>
+            <li>Provider market valuation where available</li>
+            <li>General seller-check guidance</li>
           </ul>
 
           <div className="mt-6">
@@ -163,10 +163,10 @@ export default function PricingPage() {
           {[
             "Whether MOT advisories look isolated or repeated",
             "Whether tyres, brakes, suspension or corrosion appear as recurring issues",
-            "Whether the vehicle may need near-term repair spend",
+            "What the available MOT records contain",
             "What to inspect during a viewing or test drive",
             "What to question with the seller",
-            "Whether general model risks appear relevant to the exact car",
+            "Which checks require independent confirmation",
           ].map((item) => (
             <div key={item} className="rounded-xl border p-4">
               {item}

@@ -206,7 +206,7 @@ export default async function AdvisoryModelPage({ params }: Props) {
               <RegLookupCta intent="mot-advisory" position="early" make={modelRow.make} model={modelRow.model} compact variant="light" />
 
               <p className="mt-3 text-sm font-medium text-slate-600">
-                Free preview • Available MOT signals • Initial repair-risk estimate
+                Free preview • Available MOT signals • Recorded evidence and limitations
               </p>
             </div>
           </div>

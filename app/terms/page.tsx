@@ -44,10 +44,10 @@ export default function TermsPage() {
         <p>Our reports may include information such as:</p>
         <ul>
           <li>MOT history analysis</li>
-          <li>repair risk indicators</li>
-          <li>estimated repair exposure</li>
+          <li>recorded MOT findings and limitations</li>
+          <li>general seller-check guidance</li>
           <li>price versus market comparison</li>
-          <li>known model weak points</li>
+          <li>Risk scores, repair estimates, model-specific assessments and negotiation amounts are temporarily withheld pending review.</li>
           <li>optional vehicle history checks</li>
         </ul>
         <p>

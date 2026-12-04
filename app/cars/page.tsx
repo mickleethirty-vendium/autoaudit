@@ -162,7 +162,7 @@ export default function CarsHubPage() {
     {
       question: "What should I do after reading a model guide?",
       answer:
-        "Once you have identified a car worth looking at, use the registration check to review MOT history, likely repair exposure and price context for the exact vehicle.",
+        "Once you have identified a car worth looking at, use the registration check to review MOT history, available MOT evidence and its limitations for the exact vehicle.",
     },
   ];
 
@@ -260,7 +260,7 @@ export default function CarsHubPage() {
           Once you find a car that still looks promising, move from model-level
           research to the exact vehicle by using its registration. That is where
           AutoAudit becomes more specific, helping you judge MOT history,
-          repair-cost exposure and price context for the actual car in front of
+          available MOT evidence and its limitations for the actual car in front of
           you.
         </p>
         <p className="text-slate-700">

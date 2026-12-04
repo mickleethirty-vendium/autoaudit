@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import DailyReportCountPill from "@/app/components/DailyReportCountPill";
 
 export default function MobileMenu({
   isSignedIn,
@@ -38,9 +37,7 @@ export default function MobileMenu({
           id="mobile-menu-panel"
           className="absolute right-0 z-[60] mt-2 w-56 rounded-xl border border-slate-200 bg-white p-3 shadow-lg"
         >
-          <div className="mb-3">
-            <DailyReportCountPill compact />
-          </div>
+
 
           <div className="flex flex-col gap-3 text-sm text-slate-700">
             <Link

@@ -10,6 +10,7 @@ Module._resolveFilename = function(request, ...args) {
   return resolve.call(this, request.startsWith('@/') ? path.join(root, request.slice(2)) : request, ...args);
 };
 for (const ext of ['.ts', '.tsx']) require.extensions[ext] = (module, file) => module._compile(ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true, target: ts.ScriptTarget.ES2020 } }).outputText, file);
+require.extensions['.css'] = module => { module.exports = {}; };
 process.env.STRIPE_SECRET_KEY = 'sk_test_local_fixture_only';
 process.env.STRIPE_WEBHOOK_SECRET = 'whsec_fixture_only';
 process.env.STRIPE_REPORT_PRICE_ID = 'price_fixturecore';
@@ -39,6 +40,8 @@ function query() {
 }
 const original = Module._load;
 Module._load = function(request, ...args) {
+  if (request === "@/lib/commercialAvailability") return { newPurchasesAvailable: () => true }; // Underlying checkout contract only; real closed policy tested separately.
+
   if(request==='stripe') return class { checkout={sessions:{retrieve:async()=>session,create:async(args)=>{checkoutCalls.push(args);return {url:'https://checkout.stripe.com/c/pay/fixture'};}}};webhooks={constructEvent:()=>({type:eventType,data:{object:session}})}; };
   if(request==='@/lib/supabase') return {supabaseAdmin:{from:query}};
   if(request==='@/lib/env') return {mustGetEnv:()=> 'local-fixture-only'};

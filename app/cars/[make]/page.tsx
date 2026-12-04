@@ -236,7 +236,7 @@ export default async function MakeHubPage({ params }: Props) {
         ctaComponent={
           <RegLookupCta intent="general" position="early" make={makeName}
             title={`Check a specific ${makeName} by registration`}
-            subtitle="See MOT history, recurring advisories and hidden repair-cost risks on the exact car before you buy."
+            subtitle="See MOT history, recurring advisories and dated recorded findings on the exact car before you buy."
             variant="light"
           />
         }

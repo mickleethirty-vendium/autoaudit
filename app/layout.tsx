@@ -7,7 +7,6 @@ import AnalyticsProvider from "@/app/components/AnalyticsProvider";
 import { createServerClient } from "@supabase/ssr";
 import { mustGetEnv } from "@/lib/env";
 import LogoutButton from "@/app/components/LogoutButton";
-import DailyReportCountPill from "@/app/components/DailyReportCountPill";
 import MobileMenu from "@/app/components/MobileMenu";
 import FloatingContactButton from "@/app/components/FloatingContactButton";
 
@@ -97,9 +96,7 @@ export default async function RootLayout({
                   />
                 </Link>
 
-                <div className="hidden sm:block">
-                  <DailyReportCountPill />
-                </div>
+
               </div>
 
               <nav className="hidden items-center gap-4 sm:flex">

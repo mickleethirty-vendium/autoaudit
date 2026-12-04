@@ -1,4 +1,5 @@
 "use client";
+import PurchasePauseNotice from "@/components/conversion/PurchasePauseNotice";
 
 import { useMemo, useState } from "react";
 
@@ -37,17 +38,11 @@ export default function SnapshotShareCard({
 
     return `Hi — I ran a quick AutoAudit snapshot for this vehicle.
 
-It suggests around ${money(
-      exposureLow
-    )}–${money(
-      exposureHigh
-    )} of potential near-term maintenance risk based on age, mileage and MOT history.
+The dated MOT evidence does not establish current condition. Could you provide invoices for any recorded defects and the service history?
 
 Here’s the snapshot:
-${absolutePreviewUrl}
-
-Would you consider adjusting the price to reflect that?`;
-  }, [exposureLow, exposureHigh, previewUrl]);
+${absolutePreviewUrl}`;
+  }, [previewUrl]);
 
   async function handleCopy() {
     try {
@@ -78,9 +73,7 @@ Would you consider adjusting the price to reflect that?`;
           {copied ? "Copied" : "Send snapshot to seller"}
         </button>
 
-        <a href={checkoutUrl} className="btn-primary">
-          Unlock full report · {priceLabel}
-        </a>
+        <PurchasePauseNotice />
       </div>
     </div>
   );

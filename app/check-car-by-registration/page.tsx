@@ -8,7 +8,7 @@ import { absoluteUrl } from "@/lib/seo/routes";
 export async function generateMetadata(): Promise<Metadata> {
   const title = "Check a Car by Registration | AutoAudit";
   const description =
-    "Enter a UK registration to see MOT history, recurring advisories and hidden repair-cost risks before buying a used car.";
+    "Enter a UK registration to see MOT history, recurring advisories and dated recorded findings before buying a used car.";
 
   return {
     title: { absolute: title },
@@ -58,7 +58,7 @@ export default function CheckCarByRegistrationPage({ searchParams = {} }: { sear
         ctaComponent={
           <RegLookupCta intent="general" position="early"
             title="Get your FREE vehicle snapshot"
-            subtitle="Enter a UK registration to see available MOT-based warnings and estimated repair-cost indicators. No payment details required."
+            subtitle="Enter a UK registration to see available MOT-based warnings and recorded MOT findings. No payment details required."
             variant="light"
           />
         }
@@ -66,7 +66,7 @@ export default function CheckCarByRegistrationPage({ searchParams = {} }: { sear
           <div className="space-y-3">
             <p>
               Enter a UK registration to get an instant snapshot of MOT history,
-              recurring advisory patterns and likely repair-cost risks before
+              recurring advisory patterns and dated MOT findings before
               buying a used car.
             </p>
             <p>
@@ -84,7 +84,7 @@ export default function CheckCarByRegistrationPage({ searchParams = {} }: { sear
         <ul className="mt-4 list-disc pl-6 text-slate-700">
           <li>Check MOT history before you buy</li>
           <li>Spot repeat advisories and warning patterns</li>
-          <li>Identify likely repair-cost risks</li>
+          <li>Identify dated MOT findings</li>
           <li>Use the findings during negotiation</li>
         </ul>
       </section>

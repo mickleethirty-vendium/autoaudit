@@ -266,7 +266,7 @@ export default function ManualCheckPage() {
                 <div className="rounded-xl border border-white/15 bg-white/10 px-3 py-2.5 text-left text-white backdrop-blur">
                   <div className="text-sm font-semibold">Free snapshot</div>
                   <div className="mt-0.5 text-xs leading-5 text-white/80">
-                    Get a quick risk view before unlocking more
+                    Review available recorded evidence for free
                   </div>
                 </div>
               </div>
@@ -504,9 +504,9 @@ export default function ManualCheckPage() {
                     </div>
                     <div className="mt-1 grid gap-1 text-sm leading-5 text-slate-700">
                       <div>• Free risk snapshot</div>
-                      <div>• Repair exposure estimate</div>
+                      <div>• Recorded MOT evidence where available</div>
                       <div>• A clearer basis for your next decision</div>
-                      <div>• Option to unlock the full report afterwards</div>
+                      <div>• Free snapshots remain available; new paid purchases are temporarily unavailable</div>
                     </div>
                   </div>
 
@@ -546,7 +546,7 @@ export default function ManualCheckPage() {
           <div className="grid gap-3 md:grid-cols-3">
             <FeatureCard
               title="Fast snapshot"
-              subtitle="See likely repair exposure quickly"
+              subtitle="Review recorded vehicle evidence"
             />
             <FeatureCard
               title="MoT insight"

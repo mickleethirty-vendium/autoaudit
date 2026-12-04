@@ -1,8 +1,11 @@
 "use client";
 
+import { newPurchasesAvailable } from "@/lib/commercialAvailability";
+import PurchasePauseNotice from "@/components/conversion/PurchasePauseNotice";
+
 import { useState } from "react";
 
-export default function UnlockButton({ reportId }: { reportId: string }) {
+function AvailableUnlockButton({ reportId }: { reportId: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -39,4 +42,8 @@ export default function UnlockButton({ reportId }: { reportId: string }) {
       </div>
     </div>
   );
+}
+
+export default function UnlockButton(props: Parameters<typeof AvailableUnlockButton>[0]) {
+  return newPurchasesAvailable() ? <AvailableUnlockButton {...props} /> : <PurchasePauseNotice />;
 }

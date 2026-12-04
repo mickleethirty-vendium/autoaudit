@@ -1,5 +1,8 @@
 "use client";
 
+import { newPurchasesAvailable } from "@/lib/commercialAvailability";
+import PurchasePauseNotice from "@/components/conversion/PurchasePauseNotice";
+
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { AnalyticsEvents, trackEvent, readFunnel } from "@/lib/analytics";
@@ -10,7 +13,7 @@ import { Position } from "@/lib/vehicleCheck";
 import ViewEvent from "./ViewEvent";
 import useRequestTask from "./useRequestTask";
 
-export default function CheckoutLink({ href, children, className, title, position = "inline" }: {
+function AvailableCheckoutLink({ href, children, className, title, position = "inline" }: {
   href: string;
   children: React.ReactNode;
   className?: string;
@@ -98,4 +101,8 @@ export default function CheckoutLink({ href, children, className, title, positio
       )}
     </ViewEvent>
   );
+}
+
+export default function CheckoutLink(props: Parameters<typeof AvailableCheckoutLink>[0]) {
+  return newPurchasesAvailable() ? <AvailableCheckoutLink {...props} /> : <PurchasePauseNotice />;
 }
