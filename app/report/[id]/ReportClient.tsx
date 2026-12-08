@@ -4,6 +4,7 @@ import { AssessmentNotice, EvidenceSummary, RecordedMotHistory, SellerChecks } f
 import ViewEvent from "@/components/conversion/ViewEvent";
 import CheckoutLink from "@/components/conversion/CheckoutLink";
 import { trackEvent } from "@/lib/analytics";
+import { recordedValuation } from "@/lib/valuationPresentation";
 type RiskItem = {
   item_id?: string;
   label?: string;
@@ -138,11 +139,10 @@ function renderHpiDisplayValue(value: any) {
 }
 
 
-const money = (value: number) => new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(value);
+const money = (value: number) => new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',minimumFractionDigits:0,maximumFractionDigits:2}).format(value);
 export default function ReportClient(p: Props) {
   const {sample=false,reg,make,year,mileage,motPayload,hpiUnlocked,hpiStatus,hpiChecks,marketValue}=p;
-  const validValue = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0;
-  const valueAvailable = Boolean(marketValue?.source && validValue(marketValue?.benchmark_value));
+  const valuation = recordedValuation(marketValue);
   return <div className="mx-auto w-full max-w-7xl px-3 py-3 sm:px-4 sm:py-4 lg:px-5">
     {!sample && <ViewEvent event="paid_report_viewed" data={{page_type:'report',hpi_unlocked:hpiUnlocked}} />}
     <header className="rounded-2xl border border-slate-300 bg-white p-4 sm:p-6">
@@ -157,11 +157,14 @@ export default function ReportClient(p: Props) {
     <SellerChecks />
     <section className="my-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
       <h2 className="text-xl font-bold">Paid market valuation</h2>
-      {valueAvailable ? <>
-        <p className="mt-2">Provider benchmark: {money(marketValue.benchmark_value)}</p>
-        {validValue(marketValue.low) && validValue(marketValue.high) && marketValue.low <= marketValue.high && <p>Provider range: {money(marketValue.low)} – {money(marketValue.high)}</p>}
-        <p className="mt-2 text-sm">Source: {marketValue.source}{marketValue.valuation_date ? ' · Basis date: '+marketValue.valuation_date : ''}. Indicative valuation, not a sale price, inspection or negotiation recommendation.</p>
-      </> : <p className="mt-2">No usable provider valuation is currently available in this report. No market comparison or suggested offer can be established from it.</p>}
+      {valuation ? <>
+        {valuation.sectors.map(item=><div key={item.basis} className="mt-2">
+          <h3 className="font-semibold">Recorded {item.basis} valuation</h3>
+          {item.point !== null && <p>Provider-supplied point: {money(item.point)}</p>}
+          {item.range ? <p>Provider-supplied {item.basis} range: {money(item.range.low)} – {money(item.range.high)}</p> : <p>A comparable provider-supplied range is not established.</p>}
+        </div>)}
+        <p className="mt-2 text-sm">Source: UKVD retained valuation fields · Basis date: {valuation.date} · GBP. Market sectors are shown separately. These dated figures are not a current quotation, sale price, inspection or negotiation recommendation. Condition, specification and tax assumptions are not independently verified here.</p>
+      </> : <p className="mt-2">No usable provider valuation with a verifiable basis is available in this report. Unsupported figures have been omitted. No market comparison or suggested offer can be established from them.</p>}
     </section>
     <section className="my-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
       <h2 className="text-xl font-bold">Vehicle history — recorded provider results</h2>
