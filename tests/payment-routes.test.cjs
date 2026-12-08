@@ -17,7 +17,7 @@ process.env.STRIPE_REPORT_PRICE_ID = 'price_fixturecore';
 process.env.STRIPE_REPORT_PLUS_HPI_PRICE_ID = 'price_fixturebundle';
 process.env.STRIPE_HPI_UPGRADE_PRICE_ID = 'price_fixturehpi';
 process.env.NEXT_PUBLIC_APP_URL = 'http://localhost:3000';
-let session, eventType, updates = [];
+let session, eventType, updates = [], authenticatedUser = null;
 let checkoutCalls = [], queriedReferences = [];
 const report = {
   id:'fixture-id',registration:'AB12CDE',is_paid:false,hpi_unlocked:false,
@@ -45,8 +45,8 @@ Module._load = function(request, ...args) {
   if(request==='stripe') return class { checkout={sessions:{retrieve:async()=>session,create:async(args)=>{checkoutCalls.push(args);return {url:'https://checkout.stripe.com/c/pay/fixture'};}}};webhooks={constructEvent:()=>({type:eventType,data:{object:session}})}; };
   if(request==='@/lib/supabase') return {supabaseAdmin:{from:query}};
   if(request==='@/lib/env') return {mustGetEnv:()=> 'local-fixture-only'};
-  if(request==='@supabase/ssr') return {createServerClient:()=>({auth:{getUser:async()=>({data:{user:null}})}})};
-  if(request==='next/headers') return {headers:()=>new Headers({'stripe-signature':'fixture'}),cookies:()=>({get:()=>undefined})};
+  if(request==='@supabase/ssr') return {createServerClient:()=>({auth:{getUser:async()=>({data:{user:authenticatedUser}})}})};
+  if(request==='next/headers') return {headers:async()=>new Headers({'stripe-signature':'fixture'}),cookies:async()=>({get:()=>undefined})};
   if(request==='next/navigation') return {usePathname:()=>'/report/fixture-id',useSearchParams:()=>new URLSearchParams(),redirect:()=>{throw Error('Unexpected redirect')}};
   if(request==='@/lib/commonFailures') return {matchKnownModelIssues:async()=>({knownModelIssues:[],vehicleIdentity:{}})};
   if(request==='@/lib/ukvdValuation') return {fetchUkvdValuationByVrm:async()=>({}),buildUkvdValuationSummary:()=>({}),buildUkvdVehicleEnrichment:()=>({}),buildUkvdMarketValue:()=>({})};
@@ -157,4 +157,21 @@ for (const scenario of [
       assert.equal(body.created, true);
     }
   } finally { console.warn = originalWarn; Object.assign(report, saved); }
+});
+
+// SEC01: exercise Next 16 asynchronous request contracts with existing access rules.
+for (const access of [
+  { name: 'anonymous cannot reopen an owned paid report', user: null, expired: false, visible: false },
+  { name: 'another account cannot reopen an owned paid report', user: {id:'other-owner'}, expired: false, visible: false },
+  { name: 'owner can reopen retained paid report', user: {id:'fixture-owner'}, expired: false, visible: true },
+  { name: 'expired paid report remains unavailable to owner', user: {id:'fixture-owner'}, expired: true, visible: false },
+]) test(`async request compatibility: ${access.name}`, async () => {
+  const saved = {...report};
+  try {
+    Object.assign(report, {is_paid:true, owner_user_id:'fixture-owner', expires_at:access.expired?'2000-01-01T00:00:00Z':'2099-01-01T00:00:00Z'});
+    authenticatedUser=access.user; updates=[];
+    const page=await ReportPage({params:Promise.resolve({id:report.id}),searchParams:Promise.resolve({})});
+    assert.equal(containsComponent(page,'ReportClient'),access.visible);
+    assert.equal(updates.length,0);
+  } finally { for(const key of Object.keys(report)) delete report[key]; Object.assign(report,saved); authenticatedUser=null; }
 });

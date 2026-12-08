@@ -70,80 +70,25 @@ export default function HomePageClient() {
 
   return (
     <div className="min-h-screen bg-[var(--aa-bg)]">
-      <main>
-        <section className="mx-auto mt-3 max-w-7xl px-3 sm:px-4">
-          <div className="relative overflow-hidden rounded-[1.6rem] bg-[var(--aa-black)] shadow-[0_16px_48px_rgba(15,23,42,0.12)]">
-            <div
-              className="absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: "url('/hero-car-road.png')" }}
-            />
-
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,0.48)_0%,rgba(10,10,10,0.58)_34%,rgba(10,10,10,0.34)_100%)]" />
-
-            <div className="relative mx-auto flex min-h-[320px] max-w-7xl flex-col items-center justify-center px-4 py-8 text-center sm:min-h-[360px] sm:py-10 lg:min-h-[400px]">
-              <div className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/85">
-                UK used car risk check
-              </div>
-
-              <h1 className="mt-3 max-w-5xl text-3xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)] sm:text-4xl lg:text-5xl">
-                Find out what could be wrong with a used car —{" "}
-                <span className="inline-block rounded-md bg-[var(--aa-red)] px-2 text-white">FREE</span>
-              </h1>
-
-              <p className="mt-3 max-w-3xl text-base leading-6 text-white/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.25)] sm:text-lg">
-                Enter a UK registration to see available MOT-based warnings and estimated
-                recorded MOT findings. No payment details required.
-              </p>
-
-              <div className="mt-4 grid w-full max-w-3xl grid-cols-3 gap-2 sm:mt-5">
-                <QuickStep
-                  number="1"
-                  title="Enter reg"
-                  text="Start with the registration plate"
-                />
-                <QuickStep
-                  number="2"
-                  title="See snapshot"
-                  text="Review available recorded MOT evidence"
-                />
-                <QuickStep
-                  number="3"
-                  title="Choose more detail"
-                  text="View findings, MoT analysis and checks"
-                />
-              </div>
-
-              <div className="mt-4 w-full max-w-3xl rounded-2xl border border-white/20 bg-white/95 p-3 shadow-[0_18px_50px_rgba(0,0,0,0.18)] backdrop-blur sm:mt-5">
-                <RegLookupCta compact position="hero" />
-
-                <div className="mt-2.5 flex flex-col gap-1.5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
-                  <div className="text-xs text-slate-500">
-                    Your free snapshot comes first.
-                  </div>
-
-                  <div className="flex flex-wrap justify-center gap-3 sm:justify-end">
-                    <Link
-                      href="/sample-report"
-                      onClick={() => trackSampleReportClick("homepage_hero")}
-                      className="text-sm font-medium text-[var(--aa-red)] transition hover:text-[var(--aa-red-strong)] hover:underline"
-                    >
-                      See a sample report
-                    </Link>
-
-                    <Link
-                      href="/manual-check"
-                      onClick={() => trackManualCheckClick("homepage_hero")}
-                      className="text-sm font-medium text-[var(--aa-red)] transition hover:text-[var(--aa-red-strong)] hover:underline"
-                    >
-                      Or check manually
-                    </Link>
-                  </div>
-                </div>
-              </div>
-
-
+      <div>
+        <section className="aa-home-hero" aria-labelledby="home-title">
+          <div>
+            <p className="aa-eyebrow">Used-car buying intelligence</p>
+            <h1 id="home-title">Know before<br />you buy.</h1>
+            <p className="aa-hero-lead">See what the MOT record says. Understand what it doesn’t. Arrive with better questions.</p>
+            <RegLookupCta compact position="hero" />
+            <div className="aa-hero-links">
+              <Link href="/sample-report" onClick={() => trackSampleReportClick("homepage_hero")}>See a sample report</Link>
+              <Link href="/manual-check" onClick={() => trackManualCheckClick("homepage_hero")}>Or check manually</Link>
             </div>
           </div>
+          <aside className="aa-hero-example">
+            <p className="aa-eyebrow">A useful distinction</p>
+            <h2>A pass is a date.<br />Not a promise.</h2>
+            <p>An MOT result describes the recorded test. It does not establish current mechanical condition or completed servicing.</p>
+            <p>Start with the evidence. Check the actual car and ask for supporting documents.</p>
+            <p className="mt-4 text-sm">Free snapshot. No card required.</p>
+          </aside>
         </section>
 
         {userEmail ? (
@@ -323,12 +268,10 @@ export default function HomePageClient() {
                   repeated wording, without assuming faults remain unresolved.
                 </li>
                 <li>
-                  Paid provider valuation where available so you can judge whether the
-                  asking price looks fair, optimistic or too high.
+                  Previously entitled reports retain their supported provider valuation, where available.
                 </li>
                 <li>
-                  Optional history checks for finance, write-off, stolen,
-                  mileage and keeper-related concerns.
+                  Existing history entitlements remain accessible. New paid reports and upgrades are temporarily unavailable.
                 </li>
               </ul>
 
@@ -434,30 +377,6 @@ export default function HomePageClient() {
             </div>
           </div>
         </section>
-      </main>
-    </div>
-  );
-}
-
-function QuickStep({
-  number,
-  title,
-  text,
-}: {
-  number: string;
-  title: string;
-  text: string;
-}) {
-  return (
-    <div className="rounded-lg border border-white/10 bg-white/8 px-3 py-2 text-left text-white/90 backdrop-blur sm:rounded-xl sm:border-white/15 sm:bg-white/10 sm:px-3 sm:py-2.5 sm:text-white">
-      <div className="inline-flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-white/15 px-1.5 text-[9px] font-bold sm:h-5 sm:min-w-[1.25rem] sm:bg-white/20 sm:text-[10px]">
-        {number}
-      </div>
-      <div className="mt-0.5 text-[12px] font-semibold leading-4 sm:mt-1 sm:text-sm sm:leading-normal">
-        {title}
-      </div>
-      <div className="hidden mt-0.5 text-[11px] leading-4 text-white/75 sm:block sm:text-xs sm:leading-5 sm:text-white/80">
-        {text}
       </div>
     </div>
   );

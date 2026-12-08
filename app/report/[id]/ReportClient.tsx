@@ -143,9 +143,9 @@ const money = (value: number) => new Intl.NumberFormat('en-GB',{style:'currency'
 export default function ReportClient(p: Props) {
   const {sample=false,reg,make,year,mileage,motPayload,hpiUnlocked,hpiStatus,hpiChecks,marketValue}=p;
   const valuation = recordedValuation(marketValue);
-  return <div className="mx-auto w-full max-w-7xl px-3 py-3 sm:px-4 sm:py-4 lg:px-5">
+  return <div className="aa-evidence-page mx-auto w-full max-w-7xl px-3 py-3 sm:px-4 sm:py-4 lg:px-5">
     {!sample && <ViewEvent event="paid_report_viewed" data={{page_type:'report',hpi_unlocked:hpiUnlocked}} />}
-    <header className="rounded-2xl border border-slate-300 bg-white p-4 sm:p-6">
+    <header className="aa-report-heading rounded-2xl border border-slate-300 bg-white p-4 sm:p-6">
       <p className="text-xs font-bold uppercase tracking-widest">{sample ? 'Fictional sample — not a live vehicle' : 'Paid report'}</p>
       <h1 className="mt-2 text-2xl font-bold">Recorded vehicle information</h1>
       <p className="mt-2">{[reg,make,year].filter(Boolean).join(' · ')}{typeof mileage === 'number' ? ' · '+mileage.toLocaleString('en-GB')+' miles' : ''}</p>

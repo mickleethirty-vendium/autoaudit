@@ -4,17 +4,21 @@
 
 /* ========== AutoAudit Brand Tokens ========== */
 :root {
-  --aa-black: #0a0a0a;
-  --aa-black-soft: #171717;
-  --aa-red: #c1121f;
-  --aa-red-strong: #991b1b;
-  --aa-red-soft: #fee2e2;
-  --aa-silver: #c0c7cf;
-  --aa-silver-dark: #94a3b8;
-  --aa-silver-soft: #f1f5f9;
-  --aa-white: #ffffff;
-  --aa-bg: #f8fafc;
-  --aa-text: #0f172a;
+  --aa-teal: #0F5C63;
+  --aa-cloud: #F0EEE9;
+  --aa-amber: #E8A838;
+  --aa-ink: #0B0F1A;
+  --aa-black: #0B0F1A;
+  --aa-black-soft: #0F5C63;
+  --aa-red: #0F5C63;
+  --aa-red-strong: #08464C;
+  --aa-red-soft: #E1EEE6;
+  --aa-silver: #CAD4D0;
+  --aa-silver-dark: #728683;
+  --aa-silver-soft: #E7EBE6;
+  --aa-white: #FAF9F6;
+  --aa-bg: #F0EEE9;
+  --aa-text: #0B0F1A;
 }
 
 /* ========== Base Reset ========== */
@@ -99,15 +103,15 @@ h3 {
 }
 
 .btn-primary {
-  border: 1px solid var(--aa-black);
-  background: var(--aa-black);
-  color: var(--aa-white);
+  border: 1px solid var(--aa-amber);
+  background: var(--aa-amber);
+  color: var(--aa-ink);
   box-shadow: 0 6px 16px rgba(10, 10, 10, 0.18);
 }
 
 .btn-primary:hover {
-  background: var(--aa-black-soft);
-  border-color: var(--aa-black-soft);
+  background: #DB9B2C;
+  border-color: #DB9B2C;
   transform: translateY(-1px);
 }
 
@@ -156,7 +160,7 @@ select:focus,
 textarea:focus {
   outline: none;
   border-color: var(--aa-red);
-  box-shadow: 0 0 0 3px rgba(193, 18, 31, 0.12);
+  box-shadow: 0 0 0 3px rgba(15, 92, 99, 0.16);
 }
 
 /* ========== Headings ========== */
@@ -211,7 +215,7 @@ h3 {
 
   html,
   body {
-    background: #ffffff !important;
+    background: #FAF9F6 !important;
     color: var(--aa-black) !important;
   }
 
@@ -238,11 +242,9 @@ h3 {
     display: inline-flex !important;
   }
 
-  header,
-  footer,
+  .site-header,
+  .site-footer,
   nav,
-  summary,
-  details,
   button,
   .btn-primary,
   .btn-outline,
@@ -339,7 +341,7 @@ h3 {
 
   .bg-\[var\(--aa-black\)\],
   .aa-bg-black {
-    background: #ffffff !important;
+    background: #FAF9F6 !important;
     color: var(--aa-black) !important;
   }
 
@@ -362,7 +364,7 @@ h3 {
   .bg-white\/10,
   .bg-white\/80,
   .bg-white\/92 {
-    background: #ffffff !important;
+    background: #FAF9F6 !important;
   }
 
   .shadow-sm,

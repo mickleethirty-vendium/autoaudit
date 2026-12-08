@@ -335,13 +335,15 @@ function buildFallbackUkvdMatcherInput(args: {
 }
 
 export default async function Page({
-  params,
-  searchParams,
+  params: pendingParams,
+  searchParams: pendingSearchParams,
 }: {
-  params: { id: string };
-  searchParams?: Record<string, string | undefined>;
+  params: Promise<{ id: string }>;
+  searchParams?: Promise<Record<string, string | undefined>>;
 }) {
-  const cookieStore = cookies();
+  const params = await pendingParams;
+  const searchParams = await pendingSearchParams;
+  const cookieStore = await cookies();
 
   const supabaseServer = createServerClient(
     mustGetEnv("NEXT_PUBLIC_SUPABASE_URL"),

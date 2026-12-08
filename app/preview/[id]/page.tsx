@@ -6,7 +6,9 @@ import { funnelParams } from "@/lib/vehicleCheck";
 import { snapshotVariant } from "@/lib/revealExperiment";
 import ContainedSnapshot from "./ContainedSnapshot";
 export const dynamic = "force-dynamic";
-export default async function Page({ params, searchParams }: { params: { id: string }; searchParams?: Record<string, string | undefined> }) {
+export default async function Page({ params: pendingParams, searchParams: pendingSearchParams }: { params: Promise<{ id: string }>; searchParams?: Promise<Record<string, string | undefined>> }) {
+  const params = await pendingParams;
+  const searchParams = await pendingSearchParams;
   const { data, error } = await supabaseAdmin
     .from("reports")
     .select(

@@ -34,6 +34,9 @@ const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:3199';
       });
       const page = await context.newPage();
       await page.goto(`${base}/check?registration=AB12CDE`);
+      await page.locator('#confirm-identity').waitFor();
+      assert.equal(await page.locator('#mileage').count(), 0);
+      await page.locator('#confirm-identity').click();
       await page.locator('#vehicleModel').waitFor();
       const submit = page.getByRole('button', { name: 'Get my FREE snapshot →', exact: true });
       async function expectError(id) {

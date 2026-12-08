@@ -26,7 +26,7 @@ function isExpired(value?: string | null) {
 }
 
 export default async function MyReportsPage() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
 
   const supabase = createServerClient(
     mustGetEnv("NEXT_PUBLIC_SUPABASE_URL"),

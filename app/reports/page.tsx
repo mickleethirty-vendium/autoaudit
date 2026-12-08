@@ -139,11 +139,12 @@ function buildReportHref(report: any) {
 }
 
 export default async function ReportsPage({
-  searchParams,
+  searchParams: pendingSearchParams,
 }: {
-  searchParams?: { filter?: string };
+  searchParams?: Promise<{ filter?: string }>;
 }) {
-  const cookieStore = cookies();
+  const searchParams = await pendingSearchParams;
+  const cookieStore = await cookies();
 
   const supabase = createServerClient(
     mustGetEnv("NEXT_PUBLIC_SUPABASE_URL"),

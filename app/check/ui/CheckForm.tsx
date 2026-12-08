@@ -216,6 +216,7 @@ export default function CheckForm() {
   const [registration, setRegistration] = useState(initialReg);
   const [lookupLoading, setLookupLoading] = useState(false);
   const [lookupError, setLookupError] = useState<string | null>(null);
+  const [identityConfirmed, setIdentityConfirmed] = useState(false);
   const [vehicle, setVehicle] = useState<LookupVehicle | null>(null);
 
   const [mileage, setMileage] = useState("");
@@ -325,6 +326,7 @@ export default function CheckForm() {
     setLookupLoading(true);
     setLookupError(null);
     setContinueError(null);
+    setIdentityConfirmed(false);
     setVehicle(null);
     setSelectedModel("");
 
@@ -418,6 +420,12 @@ export default function CheckForm() {
         reason: "missing_vehicle",
       });
 
+      return;
+    }
+
+    if (!identityConfirmed) {
+      setContinueError("Confirm the vehicle identity before continuing.");
+      document.getElementById("confirm-identity")?.focus();
       return;
     }
 
@@ -587,12 +595,16 @@ export default function CheckForm() {
     createTask.cancel();
     setFieldError(null);
     setIsSubmitting(false);
+    setIdentityConfirmed(false);
     setVehicle(null);
     setLookupError(null);
     setContinueError(null);
     setMileage("");
     setGearbox("");
     setSelectedModel("");
+
+    setRegistration("");
+    requestAnimationFrame(() => document.getElementById("registration")?.focus());
 
     trackEvent("lookup_vehicle_reset", {
       page: "check",
@@ -634,12 +646,14 @@ export default function CheckForm() {
               htmlFor="registration"
               className="mb-1.5 block text-sm font-semibold text-slate-800"
             >
-              UK registration
+              UK registration (required)
             </label>
 
             <div className="flex flex-col gap-2.5 sm:flex-row">
               <input
                 id="registration"
+                aria-required="true"
+                data-required-incomplete={!isLikelyUkRegistration(registration)}
                 name="registration"
                 type="text"
                 inputMode="text"
@@ -648,7 +662,7 @@ export default function CheckForm() {
                 spellCheck={false}
                 maxLength={10}
                 aria-invalid={!!lookupError}
-                aria-label="UK registration"
+                aria-label="UK registration (required)"
                 value={registration}
                 onChange={(e) => {
                   setRegistration(e.target.value.toUpperCase());
@@ -656,13 +670,13 @@ export default function CheckForm() {
                 }}
                 disabled={lookupLoading}
                 placeholder="AB12CDE"
-                className="h-14 w-full rounded-xl border border-slate-200 bg-white px-4 text-base font-semibold tracking-[0.14em] text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 transition placeholder:text-slate-400 focus:border-[var(--aa-red)]"
+                className="h-14 w-full rounded-xl border border-slate-200 bg-white px-4 text-base font-semibold tracking-[0.14em] text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--aa-teal)] transition placeholder:text-slate-400 focus:border-[var(--aa-red)]"
               />
 
               <button
                 type="submit"
                 disabled={lookupLoading}
-                className="inline-flex h-14 items-center justify-center rounded-xl border border-[var(--aa-red)] bg-[var(--aa-red)] px-5 text-sm font-semibold text-white transition hover:border-[var(--aa-red-strong)] hover:bg-[var(--aa-red-strong)] disabled:cursor-not-allowed disabled:opacity-70 sm:min-w-[160px]"
+                className="inline-flex h-14 items-center justify-center rounded-xl border border-[var(--aa-amber)] bg-[var(--aa-amber)] px-5 text-sm font-semibold text-[var(--aa-ink)] transition hover:border-[var(--aa-amber)] hover:bg-[var(--aa-amber)] disabled:cursor-not-allowed disabled:opacity-70 sm:min-w-[160px]"
               >
                 {lookupLoading ? "Looking up…" : "Get my FREE snapshot →"}
               </button>
@@ -689,13 +703,13 @@ export default function CheckForm() {
           </div>
 
           {lookupError ? (
-            <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">
+            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">
               {lookupError}
             </div>
           ) : null}
 
           {lookupLoading ? (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <div role="status" className="rounded-xl border border-slate-200 bg-slate-50 p-3">
               <p className="text-sm font-semibold text-slate-900">
                 Looking up vehicle details…
               </p>
@@ -711,7 +725,7 @@ export default function CheckForm() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0">
                 <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--aa-red)]">
-                  Step 1 complete
+                  Confirm the vehicle
                 </div>
 
                 <div className="mt-1 text-lg font-bold text-slate-900">
@@ -725,7 +739,7 @@ export default function CheckForm() {
                 </div>
 
                 <div className="mt-1 text-sm text-slate-600">
-                  Vehicle found. Now add the details needed for your snapshot.
+                  Is this the car you meant to check? Confirm its identity before adding the required snapshot details.
                 </div>
               </div>
 
@@ -739,7 +753,8 @@ export default function CheckForm() {
               </button>
             </div>
 
-            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {!identityConfirmed && <div data-required-incomplete="true" className="aa-required-choice mt-3 flex flex-col gap-3"><p className="text-sm font-semibold">Required — confirm the vehicle identity</p><button id="confirm-identity" type="button" className="btn-primary" onClick={() => { setIdentityConfirmed(true); requestAnimationFrame(() => (document.getElementById("vehicleModel") || document.getElementById("mileage"))?.focus()); }}>Yes, this is the car I meant</button><button type="button" className="btn-outline" onClick={resetVehicleStep}>Not the right car? Change registration</button><p className="text-sm">Confirmation identifies the car you intended. It does not verify engine details, service history or current condition.</p></div>}
+            <details className="mt-3"><summary className="cursor-pointer font-semibold">Vehicle details returned by the lookup</summary><div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               <DetailBox label="Year" value={String(vehicle.year || "—")} />
               <DetailBox label="Fuel" value={vehicle.fuelType || "—"} />
               <DetailBox label="Body" value={vehicle.bodyType || "—"} />
@@ -750,19 +765,20 @@ export default function CheckForm() {
               />
               <DetailBox label="MoT" value={vehicle.motStatus || "—"} />
               <DetailBox label="Tax" value={vehicle.taxStatus || "—"} />
-            </div>
+            </div></details>
           </div>
 
-          {canonicalVehicleMake && availableModelsForVehicle.length ? (
+          {identityConfirmed && canonicalVehicleMake && availableModelsForVehicle.length ? (
             <div className="rounded-xl border border-slate-200 bg-white p-3">
               <label
                 htmlFor="vehicleModel"
                 className="mb-1.5 block text-sm font-semibold text-slate-800"
               >
-                Confirm model
+                Confirm model (required)
               </label>
               <select
                 id="vehicleModel"
+                data-required-incomplete={!selectedModel || !availableModelsForVehicle.includes(selectedModel)}
                 aria-required="true"
                 aria-invalid={fieldError?.field === "vehicleModel" || undefined}
                 aria-describedby={fieldError?.field === "vehicleModel" ? "vehicleModel-error" : undefined}
@@ -773,7 +789,7 @@ export default function CheckForm() {
                   if (continueError) setContinueError(null);
                 }}
                 disabled={isSubmitting}
-                className="h-14 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 transition focus:border-[var(--aa-red)]"
+                className="h-14 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--aa-teal)] transition focus:border-[var(--aa-red)]"
               >
                 <option value="">Select model</option>
                 {availableModelsForVehicle.map((option) => (
@@ -793,7 +809,7 @@ export default function CheckForm() {
             </div>
           ) : null}
 
-          <form onSubmit={handleContinue} className="space-y-3">
+          {identityConfirmed && <form onSubmit={handleContinue} className="space-y-3">
             <div className="rounded-xl border border-slate-200 bg-white p-3">
               <div className="mb-3">
                 <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
@@ -814,6 +830,7 @@ export default function CheckForm() {
                   </label>
                   <input
                     id="mileage"
+                    data-required-incomplete={!mileage.trim() || !Number.isFinite(Number(mileage.replace(/,/g, ""))) || Number(mileage.replace(/,/g, "")) < 0}
                     aria-required="true"
                     aria-invalid={fieldError?.field === "mileage" || undefined}
                     aria-describedby={fieldError?.field === "mileage" ? "mileage-error" : undefined}
@@ -829,7 +846,7 @@ export default function CheckForm() {
                     }}
                     placeholder="e.g. 62,000"
                     disabled={isSubmitting}
-                    className="h-14 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 transition placeholder:text-slate-400 focus:border-[var(--aa-red)]"
+                    className="h-14 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--aa-teal)] transition placeholder:text-slate-400 focus:border-[var(--aa-red)]"
                   />
                   {fieldError?.field === "mileage" ? (
                     <p id="mileage-error" role="alert" className="mt-2 text-sm font-medium text-red-700">
@@ -850,6 +867,7 @@ export default function CheckForm() {
                   </label>
                   <select
                     id="gearbox"
+                    data-required-incomplete={!normaliseTransmission(gearbox)}
                     aria-required="true"
                     aria-invalid={fieldError?.field === "gearbox" || undefined}
                     aria-describedby={fieldError?.field === "gearbox" ? "gearbox-error" : undefined}
@@ -861,7 +879,7 @@ export default function CheckForm() {
                       if (continueError) setContinueError(null);
                     }}
                     disabled={isSubmitting}
-                    className="h-14 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 transition focus:border-[var(--aa-red)]"
+                    className="h-14 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--aa-teal)] transition focus:border-[var(--aa-red)]"
                   >
                     <option value="">Select gearbox</option>
                     <option value="manual">Manual</option>
@@ -900,14 +918,14 @@ export default function CheckForm() {
                     }}
                     placeholder="Optional, e.g. 7,495"
                     disabled={isSubmitting}
-                    className="h-14 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 transition placeholder:text-slate-400 focus:border-[var(--aa-red)]"
+                    className="h-14 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--aa-teal)] transition placeholder:text-slate-400 focus:border-[var(--aa-red)]"
                   />
                 </div>
               </div>
             </div>
 
             {continueError ? (
-              <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">
+              <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">
                 {continueError}
               </div>
             ) : null}
@@ -919,7 +937,7 @@ export default function CheckForm() {
               <div className="mt-1 grid gap-1 text-sm leading-5 text-slate-700">
                 <div>• Free evidence snapshot</div>
                 <div>• Recorded MOT evidence where available</div>
-                <div>• Optional asking price saved for paid market comparison</div>
+                <div>• Optional asking price saved with your vehicle details</div>
                 <div>• Free snapshots remain available; new paid purchases are temporarily unavailable</div>
               </div>
             </div>
@@ -928,7 +946,7 @@ export default function CheckForm() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex h-14 items-center justify-center rounded-xl border border-[var(--aa-red)] bg-[var(--aa-red)] px-6 text-sm font-semibold text-white transition hover:border-[var(--aa-red-strong)] hover:bg-[var(--aa-red-strong)] disabled:cursor-not-allowed disabled:opacity-70"
+                className="inline-flex h-14 items-center justify-center rounded-xl border border-[var(--aa-amber)] bg-[var(--aa-amber)] px-6 text-sm font-semibold text-[var(--aa-ink)] transition hover:border-[var(--aa-amber)] hover:bg-[var(--aa-amber)] disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {isSubmitting ? "Building preview…" : "Get my FREE snapshot →"}
               </button>
@@ -942,7 +960,7 @@ export default function CheckForm() {
                 Change registration
               </button>
             </div>
-          </form>
+          </form>}
         </div>
       )}
     </div>

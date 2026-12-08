@@ -7,7 +7,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
         <Link href="/" className="flex shrink-0 items-center">
           <Image
-            src="/logo.png"
+            src="/brand/logo.svg"
             alt="AutoAudit"
             width={180}
             height={48}
@@ -17,7 +17,7 @@ export default function Header() {
         </Link>
 
         <div className="hidden text-sm text-slate-600 sm:block">
-          Don&apos;t overpay for your next used car
+          Know before you buy.
         </div>
       </div>
     </header>

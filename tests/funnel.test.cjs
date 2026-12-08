@@ -307,13 +307,13 @@ test('free-first aliases retain bounded context and never emit purchase from che
 });
 
 
-test('Pass 001A keeps the approved general headline and prominent FREE without changing contextual intent', () => {
+test('AA2-07R uses approved brand strapline while preserving free CTA and contextual intent', () => {
   const approved = 'Find out what could be wrong with a used car — FREE';
   const home = fs.readFileSync(path.join(root, 'app/components/HomePageClient.tsx'), 'utf8');
   const h1 = home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
-  assert.equal(h1.replace(/\{" "\}/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(), approved);
-  assert.match(h1, /bg-\[var\(--aa-red\)\][^"]*text-white">FREE<\/span>/);
-  assert.match(home, /No payment details required/);
+  assert.equal(h1.replace(/<br\s*\/>/g, ' ').replace(/<[^>]+>/g, '').trim(), 'Know before you buy.');
+  assert.match(home, /RegLookupCta compact position="hero"/);
+  assert.match(home, /Free snapshot. No card required/);
   const React = require('react'); const { renderToStaticMarkup } = require('react-dom/server');
   const CTA = require('../components/seo/RegLookupCta.tsx').default;
   const general = renderToStaticMarkup(React.createElement(CTA, { intent: 'general' }));

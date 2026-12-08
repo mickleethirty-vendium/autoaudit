@@ -26,7 +26,7 @@ export default function RegLookupCta({ title, subtitle, className = "", variant 
   const id = useId();
   const vehicle = [make, model].filter(Boolean).join(" ");
   const copy = {
-    general: ["Find out what could be wrong with a used car — FREE", "Enter a UK registration to see available MOT-based warnings and estimated recorded MOT findings. No payment details required."],
+    general: ["Find out what could be wrong with a used car — FREE", "Enter a UK registration to see available recorded MOT findings and dated safety warnings. No payment details required."],
     "common-problems": [`Thinking of buying ${vehicle ? `this ${vehicle}` : "this car"}? Check its registration for FREE.`, "Generic fault lists tell you what might go wrong. Check the history and available warning signs for the actual car."],
     "mot-advisory": ["Found this advisory on a car you’re considering? Get a FREE vehicle snapshot.", "Check its wider MOT history, repeat advisories and other available warning signs."],
     "buying-guide": ["Found a car you like? Check it for FREE before you buy.", "Move from your shortlist to the history and available buyer-risk signals for the actual car."],
@@ -71,11 +71,13 @@ export default function RegLookupCta({ title, subtitle, className = "", variant 
         <input type="hidden" name="f_source" value={data.page_type} />
         <input type="hidden" name="f_variant" value={intent} />
         <input type="hidden" name="f_position" value={position} />
-        <label htmlFor={id} className="mb-2 block text-sm font-semibold">UK registration</label>
+        <label htmlFor={id} className="mb-2 block text-sm font-semibold">UK registration (required)</label>
         <div className="flex flex-col gap-3 sm:flex-row">
           <input
             id={id}
             name="registration"
+            aria-required="true"
+            data-required-incomplete={!isLikelyUkRegistration(reg)}
             value={reg}
             onChange={(event) => {
               setReg(formatRegistration(event.target.value));
@@ -90,12 +92,12 @@ export default function RegLookupCta({ title, subtitle, className = "", variant 
             aria-invalid={!!error}
             aria-describedby={`${id}-hint${error ? ` ${id}-error` : ""}`}
             disabled={busy}
-            className="h-14 min-h-[56px] w-full min-w-0 sm:flex-1 rounded-xl border-2 border-slate-300 bg-white px-4 text-lg font-bold uppercase tracking-wider text-slate-950 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-red-700"
+            className="h-14 min-h-[56px] w-full min-w-0 sm:flex-1 rounded-xl border-2 border-slate-300 bg-white px-4 text-lg font-bold uppercase tracking-wider text-slate-950 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[var(--aa-teal)]"
           />
           <button
             disabled={busy}
             type="submit"
-            className="min-h-14 shrink-0 rounded-xl bg-[var(--aa-red)] px-5 py-3 font-bold text-white hover:bg-[var(--aa-red-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60"
+            className="min-h-14 shrink-0 rounded-xl bg-[var(--aa-amber)] px-5 py-3 font-bold text-[var(--aa-ink)] hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60"
           >
             {busy ? "Starting check…" : "Get my FREE snapshot →"}
           </button>

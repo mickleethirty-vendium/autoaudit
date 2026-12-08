@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./brand.css";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -58,7 +59,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
 
   const supabase = createServerClient(
     mustGetEnv("NEXT_PUBLIC_SUPABASE_URL"),
@@ -80,19 +81,20 @@ export default async function RootLayout({
 
   return (
     <html lang="en-GB">
-      <body className="min-h-screen bg-white text-slate-900">
+      <body className="min-h-screen bg-[var(--aa-cloud)] text-slate-900">
         <div className="flex min-h-screen flex-col">
-          <header className="relative z-50 border-b border-slate-200 bg-white">
+          <a href="#main-content" className="aa-skip">Skip to content</a>
+          <header className="site-header relative z-50 border-b border-slate-200 bg-white">
             <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
               <div className="flex min-w-0 items-center gap-3">
                 <Link href="/" className="flex shrink-0 items-center">
                   <Image
-                    src="/logo-shield-red.png"
+                    src="/brand/logo.svg"
                     alt="AutoAudit"
-                    width={120}
-                    height={150}
+                    width={240}
+                    height={54}
                     priority
-                    className="h-[64px] w-auto"
+                    className="h-auto w-[175px] sm:w-[225px]"
                   />
                 </Link>
 
@@ -159,11 +161,11 @@ export default async function RootLayout({
             </div>
           </header>
 
-          <main className="flex-1">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
 
-          <footer className="border-t border-slate-200 bg-white">
+          <footer className="site-footer border-t border-slate-200 bg-white">
             <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-              <p>© {new Date().getFullYear()} AutoAudit. All rights reserved.</p>
+              <div><Image src="/brand/logo.svg" alt="autoaudit" width={180} height={41} /><p className="mt-3 font-semibold">Know before you buy.</p><p className="mt-2">© {new Date().getFullYear()} AutoAudit. All rights reserved.</p></div>
 
               <div className="flex flex-wrap items-center gap-4">
                 <Link

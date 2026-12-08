@@ -95,7 +95,7 @@ export default function PricingPage() {
         </div>
 
         <div className="rounded-2xl border-2 border-slate-950 p-6 shadow-sm">
-          <p className="text-sm font-semibold uppercase tracking-wide text-red-600">
+          <p className="text-sm font-semibold uppercase tracking-wide text-red-700">
             New purchases temporarily unavailable
           </p>
           <h2 className="mt-2 text-2xl font-bold">Core Report</h2>

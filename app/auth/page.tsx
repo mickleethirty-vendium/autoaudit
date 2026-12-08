@@ -378,7 +378,7 @@ function AuthPageInner() {
           <button
             type="submit"
             disabled={busy}
-            className="inline-flex w-full items-center justify-center rounded-xl border border-[#b91c1c] bg-[#b91c1c] px-5 py-3 font-semibold text-white transition hover:bg-[#991b1b] disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center rounded-xl border border-[var(--aa-amber)] bg-[var(--aa-amber)] px-5 py-3 font-semibold text-[var(--aa-ink)] transition hover:brightness-95 disabled:opacity-60"
           >
             {busy
               ? mode === "signup"

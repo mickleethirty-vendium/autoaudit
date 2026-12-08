@@ -55,10 +55,10 @@ function FeatureCard({
   subtitle: string;
 }) {
   return (
-    <div className="rounded-[1.2rem] border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="min-w-0 rounded-[1.2rem] border border-slate-200 bg-white p-4 shadow-sm">
       <div className="flex items-start gap-3">
         <ShieldIcon className="mt-0.5 h-9 w-9 shrink-0" />
-        <div>
+        <div className="min-w-0 break-words">
           <div className="text-base font-extrabold tracking-tight text-[var(--aa-black)]">
             {title}
           </div>
@@ -299,6 +299,9 @@ export default function ManualCheckPage() {
                           Make
                         </label>
                         <select id="manual-make"
+                          aria-required="true"
+                          data-required-incomplete={!(!!normalisedMake && makeIsValid)}
+                          aria-invalid={!!error && !(!!normalisedMake && makeIsValid)}
                           value={make}
                           onChange={(e) => {
                             const nextMake = e.target.value;
@@ -330,6 +333,9 @@ export default function ManualCheckPage() {
                           Model
                         </label>
                         <select id="manual-model"
+                          aria-required="true"
+                          data-required-incomplete={!(!!normalisedModel && modelIsValid)}
+                          aria-invalid={!!error && !(!!normalisedModel && modelIsValid)}
                           value={model}
                           onChange={(e) => {
                             setModel(e.target.value);
@@ -361,6 +367,9 @@ export default function ManualCheckPage() {
                           Year
                         </label>
                         <input id="manual-year"
+                          aria-required="true"
+                          data-required-incomplete={!(!!year.trim() && Number.isFinite(Number(year)) && Number(year) >= 1990 && Number(year) <= new Date().getFullYear())}
+                          aria-invalid={!!error && !(!!year.trim() && Number.isFinite(Number(year)) && Number(year) >= 1990 && Number(year) <= new Date().getFullYear())}
                           type="text"
                           inputMode="numeric"
                           value={year}
@@ -380,6 +389,9 @@ export default function ManualCheckPage() {
                           Fuel type
                         </label>
                         <select id="manual-fuelType"
+                          aria-required="true"
+                          data-required-incomplete={!(!!fuelType)}
+                          aria-invalid={!!error && !(!!fuelType)}
                           value={fuelType}
                           onChange={(e) => {
                             setFuelType(e.target.value as FuelOption);
@@ -402,6 +414,9 @@ export default function ManualCheckPage() {
                           Engine size
                         </label>
                         <input id="manual-engineSize"
+                          aria-required="true"
+                          data-required-incomplete={!(!!normaliseEngineSize(engineSize))}
+                          aria-invalid={!!error && !(!!normaliseEngineSize(engineSize))}
                           type="text"
                           inputMode="decimal"
                           value={engineSize}
@@ -454,6 +469,9 @@ export default function ManualCheckPage() {
                           Current mileage
                         </label>
                         <input id="manual-mileage"
+                          aria-required="true"
+                          data-required-incomplete={!(!!mileage.trim() && Number.isFinite(Number(mileage.replace(/,/g, ""))) && Number(mileage.replace(/,/g, "")) >= 0)}
+                          aria-invalid={!!error && !(!!mileage.trim() && Number.isFinite(Number(mileage.replace(/,/g, ""))) && Number(mileage.replace(/,/g, "")) >= 0)}
                           type="text"
                           inputMode="numeric"
                           value={mileage}
@@ -473,6 +491,9 @@ export default function ManualCheckPage() {
                           Gearbox type
                         </label>
                         <select id="manual-gearbox"
+                          aria-required="true"
+                          data-required-incomplete={!(!!gearbox)}
+                          aria-invalid={!!error && !(!!gearbox)}
                           value={gearbox}
                           onChange={(e) => {
                             setGearbox(e.target.value as GearboxOption);

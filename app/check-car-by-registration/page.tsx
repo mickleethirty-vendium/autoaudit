@@ -39,7 +39,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function CheckCarByRegistrationPage({ searchParams = {} }: { searchParams?: Record<string, string | string[] | undefined> }) {
+export default async function CheckCarByRegistrationPage({ searchParams: pendingSearchParams }: { searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
+  const searchParams = (await pendingSearchParams) ?? {};
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(searchParams)) if (typeof value === "string") query.set(key, value);
   const registration = query.get("registration") || query.get("vrm") || "";
